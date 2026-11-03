@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -5,22 +6,16 @@ from pathlib import Path
 # PROJECT
 # ============================================================
 
-PROJECT_ROOT = Path(
-    r"C:\MedModWork\TRCGFusion"
-)
+PROJECT_ROOT = Path(__file__).resolve().parent
 
-MEDMOD_REPO = Path(
-    r"C:\MedModWork\MedModRepo"
-)
+MEDMOD_REPO = Path(os.environ.get("MEDMOD_REPO", PROJECT_ROOT / "external" / "MedMod"))
 
 
 # ============================================================
 # EXISTING DATA
 # ============================================================
 
-PAIRED_ROOT = Path(
-    r"C:\MedModWork\paired"
-)
+PAIRED_ROOT = Path(os.environ.get("TRCG_PAIRED_ROOT", PROJECT_ROOT / "data" / "paired"))
 
 PAIRED_TRAIN = (
     PAIRED_ROOT
@@ -38,14 +33,10 @@ PAIRED_TEST = (
 )
 
 
-EHR_ROOT = Path(
-    r"C:\MedModWork\ehr_processed\in-hospital-mortality"
-)
+EHR_ROOT = Path(os.environ.get("TRCG_EHR_ROOT", PROJECT_ROOT / "data" / "ehr_processed"))
 
 
-CXR_ROOT = Path(
-    r"S:\MedModData\mimic-cxr-jpg\2.1.0"
-)
+CXR_ROOT = Path(os.environ.get("MIMIC_CXR_ROOT", PROJECT_ROOT / "data" / "mimic-cxr-jpg"))
 
 
 # ============================================================

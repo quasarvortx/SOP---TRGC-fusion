@@ -2,12 +2,12 @@ TRCG Stage 5 — validation-only calibration and reporting
 =========================================================
 
 Copy scripts/14_stage5_calibrate_evaluate.py into
-C:\MedModWork\TRCGFusion\scripts\
+<repository-root>\scripts\
 
 Do not change or overwrite any old model checkpoint.
 
 Run in your activated Python venv:
-    cd C:\MedModWork\TRCGFusion
+    cd <repository-root>
     python -m py_compile .\scripts\14_stage5_calibrate_evaluate.py
     python .\scripts\14_stage5_calibrate_evaluate.py --val-only
     python .\scripts\14_stage5_calibrate_evaluate.py

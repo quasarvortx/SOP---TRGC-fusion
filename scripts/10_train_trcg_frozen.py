@@ -30,9 +30,11 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from p1r.runtime import artifact_root_from_environment, selected_splits
 from src.models.trcg_fusion import TRCGFusion
 
-CACHE, CKPT, RESULT, LOG = (ROOT / x for x in ('cache', 'checkpoints', 'results', 'logs'))
+ARTIFACT_ROOT = artifact_root_from_environment(ROOT)
+CACHE, CKPT, RESULT, LOG = (ARTIFACT_ROOT / x for x in ('cache', 'checkpoints', 'results', 'logs'))
 for p in (CACHE, CKPT, RESULT, LOG):
     p.mkdir(parents=True, exist_ok=True)
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -65,7 +67,7 @@ def seed_everything(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-def prepare():
+def prepare(*, include_test=False):
     """Join Stage-3 features to event quality (by stay_id), never by row order."""
     manifest = pd.read_csv(CACHE / 'trcg_manifest.csv')
     for checkpoint in (S2E, S2C):
@@ -76,7 +78,7 @@ def prepare():
     bias = float(cxr_state['head.bias'].item())
     if w.shape != (512,):
         raise ValueError('Unexpected frozen CXR feature/head dimensions')
-    for split in ('train', 'val', 'test'):
+    for split in selected_splits(include_test=include_test):
         source = CACHE / f'trcg_stage3_{split}_features.npz'
         if not source.exists():
             if split != 'test':
@@ -398,9 +400,11 @@ def main():
     parser.add_argument('--lambda-align', type=float, default=0.02)
     parser.add_argument('--lambda-comp', type=float, default=0.0)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--include-test', action='store_true',
+                        help='Explicit retrospective test feature preparation; never use for development.')
     args = parser.parse_args()
     if args.command == 'prepare':
-        prepare()
+        prepare(include_test=args.include_test)
     elif args.command in ('train', 'smoke'):
         args.smoke = args.command == 'smoke'
         train(args)

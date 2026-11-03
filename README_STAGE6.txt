@@ -1,6 +1,6 @@
 TRCG Stage 6: validation-only diagnostics + frozen-feature ablations
 ====================================================================
-Copy the ZIP CONTENTS into C:\MedModWork\TRCGFusion (preserves existing files).
+Copy the ZIP CONTENTS into <repository-root> (preserves existing files).
 
 Verify prerequisites:
   checkpoints\trcg_stage2_ehr_seed42_best.pt
@@ -11,7 +11,7 @@ Verify prerequisites:
   results\trcg_stage5_val_calibrated_seed42.csv
 
 From activated venv:
-  cd C:\MedModWork\TRCGFusion
+  cd <repository-root>
   python -m py_compile scripts\15_stage6_diagnostics.py scripts\16_train_stage6_ablations.py scripts\17_run_stage6.py
   python scripts\17_run_stage6.py --smoke-only
   python scripts\17_run_stage6.py

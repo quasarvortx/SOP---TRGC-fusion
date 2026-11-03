@@ -8,7 +8,7 @@ Measures actual changes to mortality logits, CXR-age/risk subgroups and paired
 stratified bootstrap differences. No new model training. No test set opened.
 
 INSTALL
-Extract the ZIP into C:\MedModWork\TRCGFusion; this adds:
+Extract the ZIP into <repository-root>; this adds:
   scripts\25_stage9_contribution_analysis.py
 
 REQUIRED PRIOR FILES
@@ -24,11 +24,11 @@ REQUIRED PRIOR FILES
   checkpoints\trcg_stage6b_ehr_only_seed{42,43,44}_best.pt
   checkpoints\trcg_stage7_safe_age_seed{42,43,44}_best.pt
   checkpoints\trcg_stage8_dense_fixed_seed{42,43,44}_best.pt
-  C:\MedModWork\MedModRepo\checkpoints_local\densenet121_best.pt
+  <medmod-root>\checkpoints_local\densenet121_best.pt
 
 RUN — POWERSHELL
-  cd C:\MedModWork\TRCGFusion
-  & C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+  cd <repository-root>
+  & <repository-root>\.venv\Scripts\Activate.ps1
   python -m py_compile .\scripts\25_stage9_contribution_analysis.py
   python .\scripts\25_stage9_contribution_analysis.py --smoke
   python .\scripts\25_stage9_contribution_analysis.py

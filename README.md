@@ -4,7 +4,7 @@ TRCG-Fusion studies whether chest X-rays can add useful information to an EHR mo
 
 ## Data
 
-The project uses MIMIC-IV and MIMIC-CXR, with processed EHR time series and paired chest X-rays from the existing MedMod pipeline. The fixed patient-separated split contains 4,956 training stays, 490 validation stays, and 1,231 test stays. The test split contains 180 deaths.
+The project uses MIMIC-IV and MIMIC-CXR, with processed EHR time series and paired chest X-rays from the MedMod pipeline. Historical Stages 1–12 used 4,956 training, 490 validation, and 1,231 test stays. The corrected P1R cohort contains 4,908 training, 487 historical-validation, and 1,227 retrospective-test stays. These cohort versions are reported separately throughout the repository.
 
 MIMIC data require approved access and are not distributed here. Cohort manifests, identifiers, patient-level predictions, images, feature caches, and trained checkpoints are also excluded. The `results/` folder contains selected aggregate results from the completed experiments.
 
@@ -23,6 +23,10 @@ The original `TRCGFusion` includes a learned clinical-change branch. The final m
 config.py                 Original data paths and Stage 1 settings
 src/models/               EHR/CXR encoders and fusion modules
 scripts/                  Numbered scripts 01–38 and shared Stage 11/12 utilities
+p1/                       Shared verification guards used by corrected trainers
+p1r/                      Corrected cohort, preprocessing, and artifact-isolation pipeline
+p2_preparation/           CXR shuffling, incremental-benefit, and subgroup analyses
+p3/                       Unrestricted MLP models and leakage-free clean protocol
 notebooks/                Architecture and evaluation walkthrough
 results/                  Reviewed aggregate metrics only
 README_STAGE*.txt         Original notes for individual experiment stages
@@ -47,7 +51,7 @@ The notebook's default cells review the actual model code and saved aggregate re
 
 Full reproduction needs the original processed data and paired split files, plus the local ImageNet ResNet34 weights expected by `06_train_unimodal.py`. Stage 8 also needs the existing MedMod DenseNet121 checkpoint. These inputs are not downloaded by this repository.
 
-The original scripts are preserved, including their Windows path assumptions. Before running data-dependent scripts on another machine, update `config.py` and the `PROJECT_ROOT` constants in scripts `01`–`05`. Review the MedMod paths in `21_audit_stage8_cxr.py`, `22_cache_densenet_features.py`, and `23_train_stage8_fusion.py`; script `20` accepts `--paired-root` and `--cxr-root`. Later stages generally resolve the project root from their script location. The original working location was `C:\MedModWork\TRCGFusion`, with paired files in `C:\MedModWork\paired` and processed EHR data in `C:\MedModWork\ehr_processed\in-hospital-mortality`.
+Data-dependent scripts require local, authorized inputs. Configure `TRCG_PAIRED_ROOT`, `TRCG_EHR_ROOT`, `MIMIC_CXR_ROOT`, and `MEDMOD_REPO`, or pass the corresponding CLI paths. The repository contains no default path to a clinical dataset and does not download MIMIC data.
 
 ## Running the scripts
 
@@ -68,6 +72,54 @@ Run commands from the repository root. These are the existing experiment entry p
 | 11 | Independent encoder training for seeds 43–44, alongside seed 42 | `31_run_stage11.py` |
 | 12 | Add seeds 45–46, ensemble all five seeds, lock calibration, evaluate test | `37_run_stage12.py`, `38_run_stage12_final_test.py` |
 
+## Experimental status
+
+| Workstream | Status | Evaluation classification |
+| --- | --- | --- |
+| Stages 1–12 | Complete and preserved | Historical retrospective benchmark |
+| P1R — Corrected Data and Training Pipeline | Implemented; corrected Seed 42 artifacts produced | Historical validation/test are retrospective |
+| P2 — CXR Contribution and Reliability Analysis | Single-seed analysis complete | Exploratory historical validation |
+| P3 — Unrestricted MLP Fusion Comparison | Implemented; clean CXR encoder training in progress | Training-derived internal development only; no P3 metrics yet |
+
+## P1R — Corrected Data and Training Pipeline
+
+P1R enforces the 48-hour prediction boundary using verified ICU, discharge,
+death, and image timestamps. Fifty-five stays with a terminal event at or
+before the prediction point were excluded, producing 4,908 training, 487
+historical-validation, and 1,227 retrospective-test stays. EHR cleaning now
+uses shared unit correction and physiological-range logic before fitting
+training-only normalization statistics. Class weights are computed from the
+actual training labels, negative or non-finite BCE losses fail closed, and
+corrected artifacts cannot silently reuse affected historical SafeTRCG
+checkpoints. See [`p1r/README.md`](p1r/README.md).
+
+## P2 — CXR Contribution and Reliability Analysis
+
+P2 evaluates the marginal contribution of the paired image rather than
+substituting final predictions. It provides reproducible random and globally
+age-matched one-to-one image permutations with same-subject assignments
+forbidden, error-correction analysis, paired metrics, subject-clustered
+bootstrap intervals, and predefined subgroup summaries.
+
+The single-seed exploratory validation found small AUROC/AUPRC improvements,
+and correctly paired CXRs outperformed shuffled-image controls. Brier score
+and log loss nevertheless worsened relative to corrected EHR-only. At the
+fixed development-selected threshold, fusion corrected 8 false negatives but
+introduced 24 new false positives. These findings do not establish clinical
+benefit or statistical significance. See
+[`p2_preparation/README.md`](p2_preparation/README.md).
+
+## P3 — Unrestricted MLP Fusion Comparison
+
+P3 compares Frozen MLP, Selective MLP, and corrected SafeTRCG using the same
+subject-grouped clean split and encoder initialization. The clean protocol
+creates the split before supervised fitting, fits preprocessing and encoders
+without development patients, records checkpoint provenance, requires
+verified stage-completion markers, and prevents accidental historical-test
+access. The internal split contains 2,944 fit, 982 monitor, and 982 development
+stays. The EHR encoder stage is complete and clean CXR encoder training is in
+progress. No P3 performance result is claimed. See [`p3/README.md`](p3/README.md).
+
 For example, after completing the earlier stages and restoring their local inputs:
 
 ```powershell
@@ -81,7 +133,7 @@ python scripts/38_run_stage12_final_test.py
 
 Stage 12 reuses earlier checkpoints and caches. Its runner does not recreate Stages 1–11. Several earlier runners also evaluate the test split, so rerunning the full historical sequence is not a new blind evaluation. Generated patient-level outputs must remain local.
 
-## Final results
+## Historical Stage 12 retrospective results
 
 Stage 12 averages predicted probabilities from seeds 42–46 and applies temperatures fitted on validation data. These are **calibrated five-seed ensemble test metrics**, not the mean of the individual seed metrics.
 
@@ -98,4 +150,4 @@ Full-precision results, individual seed metrics, calibration temperatures, and b
 
 ## Limitations
 
-The validation cohort was repeatedly inspected during development, and the benchmark test set had been inspected in earlier stages. The final evaluation is retrospective rather than a fresh blind test. The five training seeds share the same patient split and ImageNet initialization; they do not establish generalization across hospitals or datasets. Bootstrap intervals measure patient-resampling uncertainty, not model-selection or dataset-shift uncertainty. The observed image contribution is small, and the experiments do not establish clinical utility. Full reproduction requires authorized MIMIC access and the original processed split and local model inputs.
+The validation cohort was repeatedly inspected during development, and the benchmark test set had been inspected in earlier stages. The final evaluation is retrospective rather than a fresh blind test. The five training seeds share the same patient split and ImageNet initialization; they do not establish generalization across hospitals or datasets. Bootstrap intervals measure patient-resampling uncertainty, not model-selection or dataset-shift uncertainty. The observed image contribution is small, and the experiments do not establish clinical utility. There is no independent prospective validation. Full reproduction requires authorized MIMIC access and the original processed split and local model inputs.

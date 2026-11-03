@@ -9,7 +9,7 @@ Commands:
     python scripts/25_stage9_contribution_analysis.py
     python scripts/25_stage9_contribution_analysis.py --bootstrap 2000
 
-Run from C:\\MedModWork\\TRCGFusion using the existing MedMod venv.
+Run from the repository root using an environment with the project dependencies.
 """
 from __future__ import annotations
 

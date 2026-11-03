@@ -25,7 +25,7 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 CACHE = ROOT / 'cache'
-OLD = Path(r'C:\MedModWork\MedModRepo')
+OLD = Path(os.environ.get('MEDMOD_REPO', ROOT / 'external' / 'MedMod'))
 DENSE_PT = OLD / 'checkpoints_local' / 'densenet121_best.pt'
 MANIFEST = CACHE / 'trcg_manifest.csv'
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')

@@ -15,6 +15,7 @@ from scipy.optimize import minimize_scalar
 from scipy.special import expit, logit
 from stage12_common import (ROOT,CACHE,CKPT,RESULTS,DEVICE,ALL_SEEDS,FIELDS,
     paths,align_path,fusion_path,read_feature,atomic_json,atomic_csv,import_script)
+from p1r.runtime import expected_split_count
 
 STAGE7=import_script('18_train_stage7_refinement.py','stage12_safe_trcg_ref')
 
@@ -126,7 +127,8 @@ def cluster_bootstrap(df,predA,predB,replicates=1500):
 
 def do_validation():
     df=prediction_frame('val')
-    if len(df)!=490:raise RuntimeError(f'Expected 490 validation stays, found {len(df)}')
+    expected=expected_split_count(CACHE/'trcg_manifest.csv','val')
+    if len(df)!=expected:raise RuntimeError(f'Expected {expected} validation stays, found {len(df)}')
     y=df.label.to_numpy(int)
     temps={};report={}
     for name in ('ehr','fusion'):
@@ -167,7 +169,8 @@ def do_final_test():
         print('Final test report already exists; leaving it unchanged:',out,flush=True)
         return
     df=prediction_frame('test')
-    if len(df)!=1231:raise RuntimeError(f'Expected 1231 test stays, found {len(df)}')
+    expected=expected_split_count(CACHE/'trcg_manifest.csv','test')
+    if len(df)!=expected:raise RuntimeError(f'Expected {expected} test stays, found {len(df)}')
     y=df.label.to_numpy(int)
     metrics_out={};per_seed=[]
     for seed in ALL_SEEDS:

@@ -8,6 +8,7 @@ import torch
 from torch.utils.data import DataLoader,Dataset
 from stage12_common import (CKPT,LOGS,RESULTS,DEVICE,FIELDS,seed_all,paths,atomic_torch,
      atomic_json,atomic_csv,check_completed,read_feature,check_split_isolation,import_script)
+from p1.verification import assert_nonnegative_loss, positive_class_weight
 
 STAGE7=import_script('18_train_stage7_refinement.py','stage11_safe_trcg')
 
@@ -64,8 +65,9 @@ def run(args):
     if drift>1e-5:raise RuntimeError(f'EHR preservation invariant FAILED: {drift}')
     if args.smoke:
         model.train();b,l,_=next(iter(training));b={k:v.to(DEVICE) for k,v in b.items()}
-        pos=float(tr['label'].sum());w=torch.tensor((len(tr)-pos)/pos,device=DEVICE)
+        w=torch.tensor(positive_class_weight(tr['label']),device=DEVICE)
         loss,_,_=STAGE7.objective(model(b),b,l.to(DEVICE),w,'safe_age')
+        assert_nonnegative_loss(loss)
         loss.backward()
         if not torch.isfinite(loss):raise RuntimeError('Nonfinite Stage11 fusion smoke')
         print(f'SMOKE PASSED Stage11 fusion seed{args.seed}: EHR drift={drift:.1e}, loss={float(loss):.4f}',flush=True)
@@ -84,7 +86,7 @@ def run(args):
         print('SKIP already finished',tag,flush=True);return
     params=[p for p in model.parameters() if p.requires_grad]
     opt=torch.optim.AdamW(params,lr=args.lr,weight_decay=1e-4)
-    pos=float(tr['label'].sum());w=torch.tensor((len(tr)-pos)/pos,device=DEVICE)
+    w=torch.tensor(positive_class_weight(tr['label']),device=DEVICE)
     start=1;best_ap=-1.;best_auc=-1.;best_ep=0;bad=0;history=[]
     if args.resume and last.exists():
         state=torch.load(last,map_location='cpu',weights_only=False)
@@ -105,6 +107,7 @@ def run(args):
             opt.zero_grad(set_to_none=True)
             output=model(batch)
             loss,_,_=STAGE7.objective(output,batch,labels,w,'safe_age')
+            assert_nonnegative_loss(loss)
             if not torch.isfinite(loss):raise RuntimeError('Bad loss')
             loss.backward();torch.nn.utils.clip_grad_norm_(params,1.0)
             opt.step();trainloss.append(float(loss.detach()))

@@ -6,7 +6,7 @@ All Stage 2/3/4A checkpoints and Stage 4 train/val feature caches.
 Do NOT delete or modify any Stage 1–6 results.
 
 EXTRACT ZIP INTO
-C:\MedModWork\TRCGFusion\
+<repository-root>\
 
 ONE-TIME COHORT AUDIT (READ-ONLY)
   python .\scripts\20_audit_cxr_cohort.py

@@ -1,6 +1,6 @@
 """TRCG Stage 3: frozen unimodal features, time-correct EHR/CXR alignment.
 
-Run inside C:\\MedModWork\\TRCGFusion with existing Stage 2 checkpoints.
+Run from the repository root with existing Stage 2 checkpoints.
 
 python scripts/08_train_temporal_alignment.py cache
 python scripts/08_train_temporal_alignment.py train --resume
@@ -27,12 +27,14 @@ from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from p1r.runtime import artifact_root_from_environment
 from src.models.trcg_encoders import EHRMortality, CXRMortality
 
-CACHE = ROOT / "cache"
-CKPT = ROOT / "checkpoints"
-RESULTS = ROOT / "results"
-LOGS = ROOT / "logs"
+ARTIFACT_ROOT = artifact_root_from_environment(ROOT)
+CACHE = ARTIFACT_ROOT / "cache"
+CKPT = ARTIFACT_ROOT / "checkpoints"
+RESULTS = ARTIFACT_ROOT / "results"
+LOGS = ARTIFACT_ROOT / "logs"
 for directory in (CACHE, CKPT, RESULTS, LOGS):
     directory.mkdir(parents=True, exist_ok=True)
 

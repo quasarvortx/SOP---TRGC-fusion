@@ -1,12 +1,12 @@
 STAGE 10 — Read-only CXR pairing permutation diagnostic
 ========================================================
 
-1) Extract into C:\MedModWork\TRCGFusion so scripts/26_stage10_image_shuffle.py exists.
+1) Extract into <repository-root> so scripts/26_stage10_image_shuffle.py exists.
    Leave all previous scripts, checkpoints and feature caches untouched.
 
 2) Activate your existing Python venv:
-   cd C:\MedModWork\TRCGFusion
-   & C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+   cd <repository-root>
+   & <repository-root>\.venv\Scripts\Activate.ps1
 
 3) Smoke test:
    python -m py_compile .\scripts\26_stage10_image_shuffle.py

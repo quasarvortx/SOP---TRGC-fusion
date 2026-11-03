@@ -1,13 +1,13 @@
-r"""Read-only Stage 8 audit: user-owned MedMod CXR checkpoints and DenseNet source.
-Run from C:\MedModWork\TRCGFusion with the MedMod venv active.
-"""
+r"""Read-only Stage 8 audit: user-owned MedMod CXR checkpoints and DenseNet source."""
+import os
 from pathlib import Path
 import json
 import re
 import torch
 
-REPO = Path(r"C:\MedModWork\MedModRepo")
-OUT = Path(r"C:\MedModWork\TRCGFusion\logs\stage8_checkpoint_audit.txt")
+ROOT = Path(__file__).resolve().parents[1]
+REPO = Path(os.environ.get("MEDMOD_REPO", ROOT / "external" / "MedMod"))
+OUT = ROOT / "logs" / "stage8_checkpoint_audit.txt"
 NAMES = [
     "checkpoints_local/densenet121_best.pt",
     "checkpoints_local/cxr_best.pt",

@@ -11,8 +11,8 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 LOGS=ROOT/'logs';LOGS.mkdir(exist_ok=True,parents=True)
 parser=argparse.ArgumentParser()
-parser.add_argument('--paired-root',default=r'C:\MedModWork\paired')
-parser.add_argument('--cxr-root',default=r'S:\MedModData\mimic-cxr-jpg\2.1.0')
+parser.add_argument('--paired-root',required=True)
+parser.add_argument('--cxr-root',required=True)
 args=parser.parse_args()
 PAIRED=Path(args.paired_root)
 CXR=Path(args.cxr_root)

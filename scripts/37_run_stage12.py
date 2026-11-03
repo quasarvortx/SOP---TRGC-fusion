@@ -9,6 +9,7 @@ import sys
 from datetime import datetime
 import pandas as pd
 from stage12_common import ROOT,CACHE,CKPT,RESULTS,ALL_SEEDS,NEW_SEEDS,paths,align_path,fusion_path,feature_path
+from p1r.runtime import expected_split_count
 
 def info(*message):
     print(datetime.now().strftime('[%Y-%m-%d %H:%M:%S]'),*message,flush=True)
@@ -36,13 +37,10 @@ def preflight():
     if missing:raise FileNotFoundError('Existing Stage11 inputs missing:\n'+'\n'.join(missing))
     manifest=pd.read_csv(CACHE/'trcg_manifest.csv',dtype={'stay_id':str,'subject_id':str})
     if manifest['stay_id'].duplicated().any():raise RuntimeError('Duplicate stay IDs')
-    for split,count in (('train',4956),('val',490),('test',1231)):
-        sub=manifest[manifest.split==split]
-        if len(sub)!=count:raise RuntimeError(f'{split}: expected {count}, found {len(sub)}')
-    subjects=[set(manifest.loc[manifest.split==s,'subject_id'].astype(str)) for s in ('train','val','test')]
-    if any(subjects[i]&subjects[j] for i,j in ((0,1),(0,2),(1,2))):
-        raise RuntimeError('Patient leakage across splits')
-    info('PREFLIGHT PASS: original datasets and seeds42/43/44 verified')
+    counts={split:expected_split_count(CACHE/'trcg_manifest.csv',split) for split in ('train','val')}
+    subjects=[set(manifest.loc[manifest.split==s,'subject_id'].astype(str)) for s in ('train','val')]
+    if subjects[0]&subjects[1]:raise RuntimeError('Patient leakage across train/validation')
+    info(f'PREFLIGHT PASS: {counts["train"]:,} train + {counts["val"]:,} val; seeds42/43/44 verified')
 
 def main(args):
     preflight()

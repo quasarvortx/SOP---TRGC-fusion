@@ -12,7 +12,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-CACHE, CKPT, RESULTS, LOGS = [ROOT / n for n in ('cache','checkpoints','results','logs')]
+from p1r.runtime import artifact_root_from_environment
+
+ARTIFACT_ROOT = artifact_root_from_environment(ROOT)
+CACHE, CKPT, RESULTS, LOGS = [ARTIFACT_ROOT / n for n in ('cache','checkpoints','results','logs')]
 for folder in (CACHE, CKPT, RESULTS, LOGS): folder.mkdir(parents=True, exist_ok=True)
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 AMP = DEVICE.type == 'cuda'

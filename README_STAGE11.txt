@@ -1,6 +1,6 @@
 STAGE 11 — INDEPENDENT ENCODER SEEDS 42/43/44
 ================================================
-Place scripts/* directly into C:\MedModWork\TRCGFusion\scripts (do not replace earlier files).
+Place scripts/* directly into <repository-root>\scripts (do not replace earlier files).
 
 Dependencies from existing project:
 - scripts/06_train_unimodal.py
@@ -13,8 +13,8 @@ Dependencies from existing project:
 - Stage2 seed42 EHR and CXR best checkpoints; Stage3 seed42 alignment best checkpoint
 
 Commands in Windows PowerShell (existing .venv):
-cd C:\MedModWork\TRCGFusion
-& C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+cd <repository-root>
+& <repository-root>\.venv\Scripts\Activate.ps1
 python -m py_compile .\scripts\stage11_common.py .\scripts\27_stage11_train_encoders.py .\scripts\28_stage11_cache_features.py .\scripts\29_stage11_train_alignment.py .\scripts\30_stage11_train_fusion.py .\scripts\31_run_stage11.py
 python .\scripts\31_run_stage11.py --smoke-only
 python .\scripts\31_run_stage11.py

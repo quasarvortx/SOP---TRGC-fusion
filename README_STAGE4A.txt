@@ -1,7 +1,7 @@
 TRCG Fusion - Stage 4A (frozen-encoder fusion ablation)
 ==================================================
 
-This package adds THREE files to the existing C:\MedModWork\TRCGFusion repository:
+This package adds THREE files to the existing <repository-root> repository:
 
 src\models\trcg_fusion.py
 scripts\10_train_trcg_frozen.py
@@ -19,8 +19,8 @@ Requirements (already produced by your previous stages):
   scripts\08_train_temporal_alignment.py
 
 PowerShell:
-  cd C:\MedModWork\TRCGFusion
-  & C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+  cd <repository-root>
+  & <repository-root>\.venv\Scripts\Activate.ps1
   python -m py_compile .\src\models\trcg_fusion.py .\scripts\10_train_trcg_frozen.py .\scripts\11_run_stage4a.py
   python .\scripts\10_train_trcg_frozen.py prepare
   python .\scripts\10_train_trcg_frozen.py smoke --variant v1

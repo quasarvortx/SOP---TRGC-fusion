@@ -9,6 +9,10 @@ manifests/
 ehr_processed/
 features/
 mimic*/
+/p1r/artifacts/
+/p2_preparation/runs/
+/p3/clean/
+/p3/clean_runs/
 *.pt
 *.pth
 *.ckpt
@@ -66,6 +70,7 @@ secrets*
 .aws/
 .codex/
 .agents/
+.superpowers/
 
 # Results are excluded by default; only reviewed aggregate files are allowed.
 /results/*

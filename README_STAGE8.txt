@@ -1,7 +1,7 @@
 TRCG-Fusion Stage 8 — reuse mortality-trained MedMod DenseNet121
 ==============================================================
 
-Extract this ZIP into C:\MedModWork\TRCGFusion. It adds exactly:
+Extract this ZIP into <repository-root>. It adds exactly:
  src\models\trcg_densenet_fusion.py
  scripts\22_cache_densenet_features.py
  scripts\23_train_stage8_fusion.py
@@ -23,8 +23,8 @@ NOTE: also verify the DenseNet was trained on the same patient-level train split
 its frozen feature performance is not an independent comparison.
 
 Commands (PowerShell):
- cd C:\MedModWork\TRCGFusion
- & C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+ cd <repository-root>
+ & <repository-root>\.venv\Scripts\Activate.ps1
  python -m py_compile .\src\models\trcg_densenet_fusion.py .\scripts\22_cache_densenet_features.py .\scripts\23_train_stage8_fusion.py .\scripts\24_run_stage8.py
  python .\scripts\22_cache_densenet_features.py --split train --batch-size 2
  python .\scripts\22_cache_densenet_features.py --split val --batch-size 2

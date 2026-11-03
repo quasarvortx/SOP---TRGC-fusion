@@ -11,6 +11,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score,roc_auc_score,brier_score_loss
 from stage11_common import (ROOT,CACHE,CKPT,LOGS,RESULTS,atomic_csv,atomic_json,
     read_feature,check_split_isolation)
+from p1r.runtime import expected_split_count
 
 SEEDS=(42,43,44)
 
@@ -37,15 +38,18 @@ def preflight():
     if missing:raise FileNotFoundError('Missing dependencies:\n'+'\n'.join(missing))
     manifest=pd.read_csv(CACHE/'trcg_manifest.csv',dtype={'stay_id':str,'subject_id':str})
     train=manifest[manifest.split=='train'];val=manifest[manifest.split=='val']
-    if len(train)!=4956 or len(val)!=490:
-        raise RuntimeError(f'Unexpected cohort: train={len(train)} val={len(val)}. Audit first.')
+    expected_train=expected_split_count(CACHE/'trcg_manifest.csv','train')
+    expected_val=expected_split_count(CACHE/'trcg_manifest.csv','val')
+    if len(train)!=expected_train or len(val)!=expected_val:
+        raise RuntimeError(f'Active-manifest cohort mismatch: train={len(train)} val={len(val)}')
     if train.stay_id.duplicated().any() or val.stay_id.duplicated().any():
         raise RuntimeError('Duplicate stay IDs')
     check_split_isolation({'stay_id':train.stay_id,'subject_id':train.subject_id},
                           {'stay_id':val.stay_id,'subject_id':val.subject_id})
-    log('PREFLIGHT PASS: 4,956 train + 490 val; patient-level separation confirmed')
+    log(f'PREFLIGHT PASS: {len(train):,} train + {len(val):,} val; patient-level separation confirmed')
 
 def summarize():
+    expected_val=expected_split_count(CACHE/'trcg_manifest.csv','val')
     perf=[];frames=[]
     for seed in SEEDS:
         path=RESULTS/f'trcg_stage11_safe_age_seed{seed}_val_predictions.csv'
@@ -53,7 +57,7 @@ def summarize():
         if not path.exists() or not summary.exists():raise FileNotFoundError(path)
         d=pd.read_csv(path,dtype={'stay_id':str,'subject_id':str})
         if d.stay_id.duplicated().any():raise RuntimeError('Duplicate predictions')
-        if len(d)!=490:raise RuntimeError('Missing validation predictions')
+        if len(d)!=expected_val:raise RuntimeError('Missing validation predictions')
         if not d[['fused_probability','ehr_probability']].apply(np.isfinite).all().all():
             raise RuntimeError('NaN validation predictions')
         y=d.label.to_numpy(dtype=int)
@@ -66,7 +70,7 @@ def summarize():
            columns={'ehr_probability':f'ehr_{seed}','fused_probability':f'fusion_{seed}',
                     'subject_id':f'subject_{seed}','label':f'label_{seed}'}))
     allp=pd.concat(frames,axis=1,join='inner')
-    if len(allp)!=490:raise RuntimeError('Seed prediction cohorts differ')
+    if len(allp)!=expected_val:raise RuntimeError('Seed prediction cohorts differ')
     for seed in SEEDS[1:]:
         if not allp[f'label_{seed}'].equals(allp['label_42']):raise RuntimeError('Mismatch labels')
         if not allp[f'subject_{seed}'].equals(allp['subject_42']):raise RuntimeError('Mismatch subjects')

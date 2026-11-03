@@ -26,16 +26,19 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from p1.verification import assert_nonnegative_loss, positive_class_weight
+from p1r.runtime import artifact_root_from_environment, selected_splits
 from src.models.trcg_encoders import (
     EHRMortality,
     CXRMortality,
 )
 
 
-CACHE = ROOT / "cache"
-CKPT = ROOT / "checkpoints"
-LOGS = ROOT / "logs"
-RESULTS = ROOT / "results"
+ARTIFACT_ROOT = artifact_root_from_environment(ROOT)
+CACHE = ARTIFACT_ROOT / "cache"
+CKPT = ARTIFACT_ROOT / "checkpoints"
+LOGS = ARTIFACT_ROOT / "logs"
+RESULTS = ARTIFACT_ROOT / "results"
 
 for folder in (CKPT, LOGS, RESULTS):
     folder.mkdir(parents=True, exist_ok=True)
@@ -250,7 +253,7 @@ def to_device(x):
     return x.to(DEVICE, non_blocking=True)
 
 
-def make_dataloaders(model_name, batch_size):
+def make_dataloaders(model_name, batch_size, *, include_test=True):
     dataset_cls = (
         EHREventDataset
         if model_name == "ehr"
@@ -265,7 +268,7 @@ def make_dataloaders(model_name, batch_size):
 
     outputs = []
 
-    for split in ("train", "val", "test"):
+    for split in selected_splits(include_test=include_test):
         ds = dataset_cls(split)
 
         outputs.append(
@@ -399,12 +402,13 @@ def evaluate(model, loader, criterion):
 def run(args):
     seed_everything(args.seed)
 
-    train_loader, val_loader, test_loader = (
-        make_dataloaders(
-            args.model,
-            args.batch_size,
-        )
+    loaders = make_dataloaders(
+        args.model,
+        args.batch_size,
+        include_test=not args.development_only,
     )
+    train_loader, val_loader = loaders[:2]
+    test_loader = loaders[2] if len(loaders) == 3 else None
 
     model = make_model(
         args.model
@@ -428,16 +432,8 @@ def run(args):
             .tolist()
         )
 
-    positives = sum(train_labels)
-    negatives = len(train_labels) - positives
-
-    if positives == 0 or negatives == 0:
-        raise ValueError(
-            "Invalid training class distribution"
-        )
-
     pos_weight = min(
-        float(negatives) / positives,
+        positive_class_weight(train_labels),
         10.0,
     )
 
@@ -576,6 +572,7 @@ def run(args):
             logits.float(),
             y.float(),
         )
+        assert_nonnegative_loss(loss)
 
         scaler.scale(loss).backward()
         scaler.step(optimizer)
@@ -635,6 +632,7 @@ def run(args):
                 y.float(),
             )
 
+            assert_nonnegative_loss(loss)
             if not torch.isfinite(loss):
                 raise RuntimeError(
                     f"Non-finite loss at epoch {epoch}"
@@ -768,6 +766,23 @@ def run(args):
         best["model"]
     )
 
+    if args.development_only:
+        summary = {
+            "stage": 2,
+            "model": args.model,
+            "seed": args.seed,
+            "best_epoch": best["epoch"],
+            "val_auroc": best["val_auroc"],
+            "val_auprc": best["val_auprc"],
+            "best_checkpoint": str(best_path),
+            "scope": "validation_only",
+            "test_accessed": False,
+        }
+        summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        done_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        print(f"{args.model.upper()} development training complete; test not accessed.", flush=True)
+        return
+
     test = evaluate(
         model,
         test_loader,
@@ -872,6 +887,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--resume",
         action="store_true",
+    )
+
+    parser.add_argument(
+        "--development-only",
+        action="store_true",
+        help="Load/train/select on train+validation only; never open test data.",
     )
 
     parser.add_argument(

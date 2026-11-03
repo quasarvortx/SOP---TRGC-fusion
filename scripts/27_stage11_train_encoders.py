@@ -16,6 +16,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from tqdm import tqdm
 from stage11_common import (ROOT,CACHE,CKPT,LOGS,RESULTS,DEVICE,AMP,seed_all,
     atomic_torch,atomic_json,atomic_csv,check_completed,import_script)
+from p1.verification import assert_nonnegative_loss, positive_class_weight
 
 BASE=import_script('06_train_unimodal.py','stage11_base_unimodal')
 
@@ -31,8 +32,7 @@ def create(args):
                         num_workers=0,pin_memory=AMP) for ds,shuffle in ((tr,True),(va,False))]
     labels=([int(s['label']) for s in tr.items] if args.model=='ehr'
             else tr.rows['label'].astype(int).tolist())
-    if len(labels)==0 or min(sum(labels),len(labels)-sum(labels))<=0:raise RuntimeError('Bad class balance')
-    weight=torch.tensor((len(labels)-sum(labels))/sum(labels),device=DEVICE)
+    weight=torch.tensor(positive_class_weight(labels),device=DEVICE)
     return model,loaders,weight
 
 @torch.inference_mode()
@@ -63,7 +63,7 @@ def run(args):
     if args.smoke:
         model.train(); x,y,_=next(iter(train));x=BASE.to_device(x);y=y.to(DEVICE)
         with torch.amp.autocast('cuda',enabled=AMP): out=model(x)
-        loss=crit(out.float(),y.float());scaler.scale(loss).backward()
+        loss=crit(out.float(),y.float());assert_nonnegative_loss(loss);scaler.scale(loss).backward()
         if not math.isfinite(float(loss)) or model.head.weight.grad is None:
             raise RuntimeError('Encoder smoke backward failed')
         print(f'SMOKE PASSED {args.model} seed{args.seed}: loss={float(loss):.4f}',flush=True)
@@ -92,6 +92,7 @@ def run(args):
             optim.zero_grad(set_to_none=True)
             with torch.amp.autocast('cuda',enabled=AMP):out=model(x)
             loss=crit(out.float(),y.float())
+            assert_nonnegative_loss(loss)
             if not torch.isfinite(loss):raise RuntimeError('Nonfinite training loss')
             scaler.scale(loss).backward();scaler.unscale_(optim)
             nn.utils.clip_grad_norm_(model.parameters(),1.0)

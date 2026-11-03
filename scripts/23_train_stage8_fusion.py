@@ -84,7 +84,8 @@ def seed_all(s):
 
 def source_states():
     es = torch.load(CKPT / 'trcg_stage2_ehr_seed42_best.pt', map_location='cpu', weights_only=True)['model']
-    sd = torch.load(Path(r'C:\MedModWork\MedModRepo\checkpoints_local\densenet121_best.pt'),
+    medmod = Path(os.environ.get('MEDMOD_REPO', ROOT / 'external' / 'MedMod'))
+    sd = torch.load(medmod / 'checkpoints_local' / 'densenet121_best.pt',
                     map_location='cpu', weights_only=True)
     esh = {'weight': es['head.weight'], 'bias': es['head.bias']}
     csh = {'weight': sd['classifier.0.weight'], 'bias': sd['classifier.0.bias']}

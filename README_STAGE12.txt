@@ -1,13 +1,13 @@
 STAGE 12 — Five Independent Encoder Seeds + Frozen Validation Calibration
 =======================================================================
 This package extends your successful Stage 11 run. Extract it into
-C:\MedModWork\TRCGFusion (MERGE folders). No Stage 1–11 file is overwritten.
+<repository-root> (MERGE folders). No Stage 1–11 file is overwritten.
 
 Requires existing Stage 11 scripts: stage11_common.py, 27..31 scripts,
 plus Stage 3, 6 and 7 dependencies, the paired dataset and all existing files.
 
-STEP 1: PowerShell in C:\MedModWork\TRCGFusion
-  & C:\MedModWork\MedMod\.venv\Scripts\Activate.ps1
+STEP 1: PowerShell in <repository-root>
+  & <repository-root>\.venv\Scripts\Activate.ps1
   python -m py_compile .\scripts\32_stage12_train_encoders.py .\scripts\33_stage12_cache_features.py .\scripts\34_stage12_train_alignment.py .\scripts\35_stage12_train_fusion.py .\scripts\36_stage12_finalize.py .\scripts\37_run_stage12.py .\scripts\38_run_stage12_final_test.py .\scripts\stage12_common.py
 
 STEP 2: GPU smoke tests (no training checkpoints overwritten)
