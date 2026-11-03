@@ -101,12 +101,20 @@ age-matched one-to-one image permutations with same-subject assignments
 forbidden, error-correction analysis, paired metrics, subject-clustered
 bootstrap intervals, and predefined subgroup summaries.
 
-The single-seed exploratory validation found small AUROC/AUPRC improvements,
-and correctly paired CXRs outperformed shuffled-image controls. Brier score
-and log loss nevertheless worsened relative to corrected EHR-only. At the
-fixed development-selected threshold, fusion corrected 8 false negatives but
-introduced 24 new false positives. These findings do not establish clinical
-benefit or statistical significance. See
+The exploratory Seed 42 historical-validation results were:
+
+| Metric | EHR-only | Fusion / correctly paired CXR | Random-shuffle mean | Age-matched mean |
+| --- | ---: | ---: | ---: | ---: |
+| AUROC | 0.8353 | 0.8407 | — | — |
+| AUPRC | 0.5281 | 0.5397 | 0.5145 | 0.5082 |
+| Brier score | 0.1070 | 0.1261 | — | — |
+
+Correctly paired CXRs outperformed the shuffled-image controls in AUPRC, while
+fusion's Brier score worsened relative to corrected EHR-only. At the fixed
+descriptive threshold of 0.5—which was not selected on a development fold—
+fusion corrected 8 false negatives but introduced 24 new false positives,
+for a net 16 fewer correct predictions. These findings do not establish
+clinical benefit or statistical significance. See
 [`p2_preparation/README.md`](p2_preparation/README.md).
 
 ## P3 — Unrestricted MLP Fusion Comparison

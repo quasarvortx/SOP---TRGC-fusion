@@ -11,8 +11,10 @@ features/
 mimic*/
 /p1r/artifacts/
 /p2_preparation/runs/
+/p2_manual/
 /p3/clean/
 /p3/clean_runs/
+/p3/runs/
 *.pt
 *.pth
 *.ckpt
