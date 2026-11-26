@@ -1,0 +1,19 @@
+{
+  "analysis": "clinical-change conditioning and outcome-blind mechanism diagnostics",
+  "scope": "retrospective internal analysis; folds 2-4",
+  "primary_contrast": "AC minus A (clinical change added to image-age conditioning)",
+  "results": {
+    "auroc_difference": 0.002519,
+    "auroc_descriptive_interval": [0.000429, 0.004512],
+    "brier_difference": 0.002244,
+    "log_loss_difference": 0.006266
+  },
+  "mechanism_findings": [
+    "GCS total was absent from the source episodes used by the diagnostic analysis.",
+    "Paired FiO2 availability was approximately 52.7%-55.2% across fit/monitor groups.",
+    "Image age was strongly correlated with post-image observation count (Pearson approximately 0.842-0.897).",
+    "Several encoded documentation features were highly correlated, indicating redundancy."
+  ],
+  "interpretation": "Clinical change slightly improved discrimination but worsened raw probability accuracy. The findings do not establish a causal mechanism.",
+  "privacy": "Aggregate outcome-blind diagnostics only; no identifiers, outcomes, predictions, or clinical rows."
+}

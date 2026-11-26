@@ -1,0 +1,17 @@
+{
+  "artifact_type": "TRCG_TASK6_PUBLICATION_MASKED_DERIVATIVE_MARKER_V1",
+  "not_the_original_sealed_release": true,
+  "original_source_aggregate_sha256": "fc0f18e74c8747205c0bedb312cfe13af12a2617aefab1432f777a7df0c53ec3",
+  "publication_derivative_hashes": {
+    "task6_calibration_aggregate_PUBLICATION_MASKED_v1.json": "fb7fc375ca2199ffa691fb704e425b98f74466ca36df3c6844db524fa1efefb6",
+    "task6_reliability_ehr_calibrated_PUBLICATION_MASKED.png": "c05ef2563c7cba2ef2bf6192247fa8d742ee043d6a615f4af8fc003e47ed04c2",
+    "task6_reliability_ehr_raw_v1.png": "d79c59320123f0a3603665b21b630d78730dda096d2d4d52221912daf31994d6",
+    "task6_reliability_p4_a_w_calibrated_PUBLICATION_MASKED.png": "036725707f3167376f23a089414e372d8419818871116faf24eba94a92c07fa6",
+    "task6_reliability_p4_a_w_raw_v1.png": "c083eac91756afbe43049dac1b85b00a8194f152e883e27af739ba683ccba193",
+    "task6_reliability_safe_trcg_calibrated_PUBLICATION_MASKED.png": "465b6ce88a32f074abdea4a0cf3f961ee813dfec21f4c2e477923f7597843543",
+    "task6_reliability_safe_trcg_raw_v1.png": "2cfb7ba419e276d3a593ddc3fde9bf3173712aa24580570ff8888a2b11743c5a"
+  },
+  "original_model_outputs_unchanged": true,
+  "publication_copy_contains_no_patient_level_records": true,
+  "status": "publication_masking_review_copy_not_institutionally_privacy_certified"
+}

@@ -1,0 +1,19 @@
+{
+  "analysis": "frozen-model CXR benefit/harm stratification",
+  "scope": "retrospective internal P5 folds 2-4; calibrated SafeTRCG versus calibrated EHR",
+  "population": {"stays": 2944, "subjects": 2648, "deaths": 442},
+  "definition": "Brier benefit = (outcome - EHR probability)^2 - (outcome - SafeTRCG probability)^2; positive favors SafeTRCG.",
+  "overall": {
+    "mean_brier_benefit": 0.001106,
+    "subject_bootstrap_interval": [0.000084, 0.002172],
+    "fraction_improved": 0.645,
+    "fraction_harmed": 0.355
+  },
+  "cxr_age_groups": [
+    {"hours": "0-12", "stays": 1047, "mean_brier_benefit": 0.001157, "interval": [-0.000735, 0.003028], "fraction_improved": 0.641},
+    {"hours": "12-24", "stays": 937, "mean_brier_benefit": 0.000970, "interval": [-0.000985, 0.002934], "fraction_improved": 0.625},
+    {"hours": "24-48", "stays": 960, "mean_brier_benefit": 0.001184, "interval": [-0.000455, 0.002884], "fraction_improved": 0.669}
+  ],
+  "interpretation": "Subgroup intervals are descriptive and exploratory; all CXR-age subgroup intervals include zero.",
+  "privacy": "Aggregate cells only. Suppressed clinical-coverage cells and all row-level records are omitted."
+}

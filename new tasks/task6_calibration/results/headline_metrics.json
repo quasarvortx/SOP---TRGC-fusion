@@ -1,0 +1,13 @@
+{
+  "analysis": "calibration of frozen P5 predictions",
+  "scope": "retrospective internal P5 folds 2-4; 2944 stays, 2648 subjects, 442 deaths",
+  "fixed_bin_edges": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "models": {
+    "ehr": {"raw_brier": 0.165168, "calibrated_brier": 0.105523, "raw_ece": 0.186445, "calibrated_ece": 0.014093},
+    "safe_trcg": {"raw_brier": 0.148965, "calibrated_brier": 0.104416, "raw_ece": 0.151177, "calibrated_ece": 0.016955},
+    "p4_a_w": {"raw_brier": 0.149835, "calibrated_brier": 0.104520, "raw_ece": 0.152067, "calibrated_ece": 0.017937}
+  },
+  "missing_cxr_evaluation_status": "NOT_PERFORMED_no_valid_trained_missing_modality_fallback",
+  "publication_masking": "Calibrated figures use additional neighboring-bin masking to reduce complementary disclosure. This is a review derivative, not institutional privacy certification.",
+  "privacy": "Model-level metrics and masked figures only; no identifiers, row-level predictions, or reconstructable suppressed-bin table."
+}

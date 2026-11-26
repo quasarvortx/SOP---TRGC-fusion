@@ -1,0 +1,11 @@
+{
+  "analysis": "corrected CXR representation shuffling",
+  "scope": "retrospective internal P5 folds 2-4; SafeTRCG raw probabilities",
+  "metrics": {
+    "correctly_paired": {"auroc": 0.7993, "auprc": 0.4456},
+    "random_shuffled": {"auroc": 0.7875, "auprc": 0.4233},
+    "age_matched_shuffled": {"auroc": 0.7889, "auprc": 0.4324}
+  },
+  "interpretation": "Positive degradation after shuffling supports a descriptive patient-specific image-signal finding; it is not causal or external validation.",
+  "privacy": "Aggregate metrics only; no donor maps, identifiers, row-level predictions, or embeddings."
+}
