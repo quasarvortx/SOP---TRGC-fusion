@@ -15,6 +15,19 @@ mimic*/
 **/generated/
 **/clinical_cache*/
 **/representation_cache*/
+**/evidence/
+**/private_execution_records/
+**/*authorization*.json
+**/*verification*.json
+**/*membership*.json
+**/*membership*.csv
+**/*predictions*.json
+**/*probabilities*.json
+**/*logits*.json
+**/*labels*.json
+**/*donor*mapping*
+**/*patient*level*
+**/*EVIDENCE*.zip
 /p1r/artifacts/
 /p2_preparation/runs/
 /p2_manual/
@@ -114,3 +127,7 @@ secrets*
 !/results/trcg_stage12_per_seed_test.csv
 !/results/trcg_stage12_validation_summary.json
 !/results/trcg_stage12_locked_temperatures.json
+!/results/phase2/
+!/results/phase2/*.csv
+!/results/phase2/*.json
+!/results/phase2/README.md
