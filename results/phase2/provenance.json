@@ -1,0 +1,28 @@
+{
+  "artifact_type": "TRCG_PHASE2_PUBLIC_AGGREGATE_PROJECTION_V1",
+  "dropped_columns": [
+    "source",
+    "pointer"
+  ],
+  "excluded_tables": [
+    "19_RELIABILITY_BINS.csv"
+  ],
+  "notes": [
+    "Numeric values are copied as strings without rounding.",
+    "Internal source paths and JSON pointers are omitted.",
+    "Reliability bins are excluded pending explicit small-cell clearance."
+  ],
+  "source_archive": "TRCG_P10_MASTER_MANUSCRIPT_EVIDENCE_V1.zip",
+  "source_entries": {
+    "06_COHORT_FLOW.csv": "28b87bcbaae67ea261c85c3166fad9cc17269a3e25832b4dc6f2e45168c2e9a5",
+    "15_CORRECTED_DEVELOPMENT_RESULTS.csv": "6145a617a6f6ee38d52d5e3cd6cee2b9ddee6d01663e37969d2e1b8831a05506",
+    "16_HISTORICAL_TEST_RESULTS.csv": "f82445a7a41aad635c3dd0b5841b8cfd4f32f651873e0b575eda4677419a667b",
+    "17_PAIRED_STATISTICAL_COMPARISONS.csv": "b132cfed02a4bc7990fd4c81193639e8c43b4fdd5b8a2bb3fb3d2628fe494ae1",
+    "18_CALIBRATION_DIAGNOSTICS.csv": "7b10b39f1fe157710301649c3137477a5dc9363678c264ac2b7b66461ff9278c",
+    "20_FOLD_SEED_VARIABILITY.csv": "d5cf95c0909788243d04b3181eaaa78400396908744904642386b4939124e665",
+    "21_MISSING_CXR_RESULTS.csv": "6ffbfe3960d468ef16ef759e5236403d92a15c425b3598f74630a97d1d7cba5f",
+    "22_AVAILABILITY_SENSITIVITY.csv": "3ddae98197d72ea44131e310dc23d2b8d5fc01a6b4ad3443281a155842c2711d",
+    "23_COMPUTATIONAL_COMPLEXITY.csv": "f22393c5b6125f9ee120e22918e6bf2c101d4ca0375a50a3995ce48095d7e7a4"
+  },
+  "source_sha256": "75969a9188a53dfe5d72fc9ee672c4f2ece48601fb95d041aa0094fc67ea6294"
+}

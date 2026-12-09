@@ -1,0 +1,10 @@
+cohort,stays,subjects,deaths,status
+legacy_train,4956,,,HISTORICAL
+legacy_validation,490,,,HISTORICAL
+legacy_test,1231,,180,RETROSPECTIVE
+corrected_train,4908,,,VERIFIED
+corrected_validation,487,417,70,VERIFIED
+corrected_test_union,1227,1114,176,VERIFIED
+corrected_test_primary,1226,1113,175,VERIFIED
+corrected_outer,2944,2648,442,VERIFIED
+genuine_no_AP_primary,4039,3461,465,VERIFIED
