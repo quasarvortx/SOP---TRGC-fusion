@@ -12,4 +12,5 @@
 - Statistical nonsignificance does not demonstrate equivalence.
 - Synthetic complexity measurements are not clinical deployment latency and do not include preprocessing, I/O, ensemble execution, or training time.
 - Full clinical reproduction requires restricted data and private upstream artifacts that cannot be distributed.
+- The separately preserved historical clinical-change sources have recovered monitor-selection history but lack fully authenticated independent historical outer-evaluation metrics. They do not establish a generalization benefit and are not the corrected reference model.
 - No causal or clinical-utility conclusion follows from these retrospective predictive experiments.

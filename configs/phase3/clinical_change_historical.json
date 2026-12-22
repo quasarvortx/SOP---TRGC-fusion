@@ -1,0 +1,26 @@
+{
+  "artifact_type": "SAFETRCG_HISTORICAL_CLINICAL_CHANGE_SOURCE_REGISTRY_V1",
+  "historical_role": "clinical_change_investigation_not_final_model",
+  "independent_outer_metrics_authenticated": false,
+  "selected_monitor_results_published": false,
+  "entries": [
+    {"path": "scripts/phase3/clinical_change_historical/p1r/ehr.py", "sha256": "f2cbfdfdba4874deefee71863db008f55b2f207d6663434de18bdb4886b218af", "prior_public_state": "same_path_different_bytes"},
+    {"path": "scripts/phase3/clinical_change_historical/p4/clinical_change.py", "sha256": "e8628adcb23926eedba79807b9add732e0e9a1a386d07e365d158aa3dc41ddb1", "prior_public_state": "same_path_different_bytes"},
+    {"path": "scripts/phase3/clinical_change_historical/p4/context_pipeline.py", "sha256": "de2d78876571e38f1a60f02783c48349751310c4e82ad49ff62c50980b071a05", "prior_public_state": "same_path_different_bytes"},
+    {"path": "scripts/phase3/clinical_change_historical/p4/factorial_pipeline.py", "sha256": "80159f1bba16d911c3ff944885c981ce4778c3ca8ca228108cb23d8215c9817a", "prior_public_state": "same_path_different_bytes"},
+    {"path": "scripts/phase3/clinical_change_historical/p4/reliability_models.py", "sha256": "d63d6bc02335e3c806147ddcf447eb416c5ec54fab86a1f4e495aaa69caaa7d7", "prior_public_state": "same_path_different_bytes"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/remaining_tasks_2026/task3_clinical_diagnostics.py", "sha256": "f6c844c2d84c408454ee4f90367e4a02f516894c64dc32ec3985a540e33736c8", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_clinical_cache.py", "sha256": "c423738ad2f84cf9ba7faf246d8574fc3b51f2610b0baba7f49749ea2adcf084", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_epoch_runner.py", "sha256": "74c6d2ff2fde488a968f157ae542509635521781b7430034871638c7a2cb9a47", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_head_artifacts.py", "sha256": "8f9120a8bbbe9c770c1aa0bacbe49f3ae94e7cf685a91c11dbbb226d5e27aa62", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_head_models.py", "sha256": "51c346960e093f9dc01869baaa87f6960c0be53d8f34483873c23e393f538a97", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_head_training.py", "sha256": "eb6ff9ea2a5670c0e0c0c7c024f93f1e807a69d4c96d786d97035f293d797d88", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_representation_overlay.py", "sha256": "7b4bcef8c5f7b6d15737ee4f78f9d5c7ebab57cdc4ea6290c04da83dbe4f96a3", "prior_public_state": "missing"},
+    {"path": "scripts/phase3/clinical_change_historical/professor_tasks/src/task3_runtime_bridge.py", "sha256": "68ca57fc65ce16e52a99e5041d671d1fcb7710e574fbae7ca67927798057e718", "prior_public_state": "missing"}
+  ],
+  "limitations": [
+    "The sources describe a historical investigation and do not replace the final corrected reference pipeline.",
+    "Recovered monitor-selection history does not authenticate independent historical outer-evaluation metrics.",
+    "No selected-monitor values, checkpoints, caches, predictions, or internal clinical-change results are included."
+  ]
+}

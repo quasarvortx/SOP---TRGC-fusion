@@ -1,0 +1,4 @@
+# Preserve authenticated historical source bytes, including intentional EOF spacing.
+scripts/phase3/clinical_change_historical/p4/clinical_change.py whitespace=-blank-at-eof
+scripts/phase3/clinical_change_historical/professor_tasks/src/task3_clinical_cache.py whitespace=-blank-at-eof
+scripts/phase3/clinical_change_historical/professor_tasks/src/task3_representation_overlay.py whitespace=-blank-at-eof

@@ -17,6 +17,12 @@ The P12–P15 package pins eight historical dependencies in `configs/phase3/refe
 
 Arm A, Arm B, Arm C, and policy V2 were not jointly applied to the corrected reference models.
 
+## Historical clinical-change investigation
+
+The F6C consolidation authenticated 13 source files for a separate historical clinical-change-head investigation. Five differ from later same-path public modules and eight were previously absent, so the authenticated versions are preserved under `scripts/phase3/clinical_change_historical/` rather than overwriting the corrected reference implementation.
+
+This source lineage includes eight configurations across three folds and three seeds (72 trained heads) and recovered training-history structure. It is not the final SafeTRCG reference model. Selected-monitor numerical results are not published here, and independent historical outer-evaluation metrics for these heads are not fully authenticated. The source therefore does not demonstrate that learned clinical-change conditioning improved generalization.
+
 ## Interpretation boundary
 
 The investigations test robustness and mechanisms. They do not establish consistent superiority over simpler fusion architectures, independent external validation, or faithful reproduction of every competing method. Retrospectively selected folds and the previously examined historical test population must be considered when interpreting results.
