@@ -51,3 +51,19 @@ The P7B runners deliberately remain separate:
 The repository does not provide an automatic wrapper that bypasses these gates. Private authorization JSON, verification bindings, cohort membership, predictions, fitted calibration bundles, tensors, and checkpoints are required locally but are not distributed.
 
 The historical population was examined in earlier research, so this is a retrospective historical evaluation rather than an untouched independent test.
+
+## Phase 3 robustness and sensitivity investigations
+
+Phase 3 reuses the recording-time-corrected reference predictions; it is not a
+new jointly corrected model. P12 tests random and acquisition-age-matched CXR
+substitution, P13 examines reliability mechanisms, and P15 reports reviewed
+aggregate subgroup analyses. P14 source is retained for provenance review, but
+its internal clinical-change numerical output is not public.
+
+Arm A evaluates selected measurement unit/cell corrections independently. Arm
+B independently evaluates same-subject negative masking during alignment. Arm
+C remains a provenance investigation: its exclusion experiment was not
+performed and no effect estimate exists. Candidate duplicate/unit policy V2 is
+synthetically tested only and was not incorporated into the reference, Arm A,
+or Arm B evaluations. Exact source/result routing is in
+[`phase3_experiment_map.md`](phase3_experiment_map.md).

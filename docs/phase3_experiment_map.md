@@ -2,12 +2,15 @@
 
 Phase 3 is a set of retrospective development investigations built on the recording-time-corrected reference pipeline. It is not a jointly corrected model and is not independent external validation.
 
-| Investigation | Question | Public source | Public boundary |
-|---|---|---|---|
-| P12 | How do predictions change under random and acquisition-age-matched cross-subject CXR substitution? | `analysis.py`, `stages.py`, `replay.py` | Donor assignments, maps, score shards, identities, and predictions remain private. |
-| P13 | What gate and residual mechanisms accompany own-image and substituted-image predictions? | `analysis.py`, `stages.py`, `replay.py` | Mechanism algorithms are public; per-patient gates and features are not. |
-| P14 | What can the historical clinical-change factorial source establish? | `factorial_detail.py` and internal-stage logic | The legacy output and row-level factorial inputs remain restricted. No public numerical conclusion is made here. |
-| P15 | How do paired model differences vary across prespecified aggregate subgroups? | `analysis.py`, `stages.py` | Sparse groups are suppressed; row-level subgroup membership stays private. |
+| Investigation | Question | Public source | Public aggregate | Public boundary |
+|---|---|---|---|---|
+| P12 | How do predictions change under random and acquisition-age-matched cross-subject CXR substitution? | `scripts/phase3/p12_p15/analysis.py`, `stages.py`, `replay.py` | `cxr_substitution_brier.csv`, `substitution_statistical_contrasts.csv` | Donor assignments, maps, score shards, identities, and predictions remain private. |
+| P13 | What gate and residual mechanisms accompany own-image and substituted-image predictions? | `scripts/phase3/p12_p15/analysis.py`, `stages.py`, `replay.py` | `reliability_mechanism.csv`, `gate_age_associations.csv`, `gate_proxy_associations.csv` | Mechanism algorithms are public; per-patient gates and features are not. |
+| P14 | What can the historical clinical-change factorial source establish? | `scripts/phase3/p12_p15/factorial_detail.py` and internal-stage logic | None | The legacy output and row-level factorial inputs remain restricted. No public numerical conclusion is made here. |
+| P15 | How do paired model differences vary across prespecified aggregate subgroups? | `scripts/phase3/p12_p15/analysis.py`, `stages.py` | `subgroup_aggregate_results.csv` | Sparse groups are suppressed; row-level subgroup membership stays private. |
+| Arm A | What is the effect of selected measurement unit/cell corrections? | `scripts/phase3/sensitivity/arm_a/` | `arm_a_sensitivity.csv` | Independent sensitivity; not jointly applied to the reference. |
+| Arm B | What is the effect of same-subject negative masking? | `scripts/phase3/sensitivity/arm_b/` | `arm_b_sensitivity.csv` | Independent sensitivity; the exact historical fusion pin remains unresolved. |
+| Arm C | Can exclusion be evaluated after the provenance issue? | `scripts/phase3/sensitivity/arm_c_provenance/` | None | Blocked and not executed; no effect estimate. |
 
 ## Version and execution boundary
 

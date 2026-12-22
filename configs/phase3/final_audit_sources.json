@@ -1,0 +1,46 @@
+{
+  "artifact_type": "SAFETRCG_FINAL_AUDIT_PORTABILITY_REGISTRY_V1",
+  "clinical_execution": false,
+  "historical_report_producer": false,
+  "portable_destination": "scripts/phase3/final_audits/portable_checks.py",
+  "sources": [
+    {
+      "adapted_functions": [
+        "resolve_canonical",
+        "fio2"
+      ],
+      "authenticated_relative_path": "final_review/scripts/policy.py",
+      "sha256": "db9be46351545dbf000c18d1680b98addf5ecdef9963f7b8c1c0f82a0ce2b9e9"
+    },
+    {
+      "adapted_functions": [
+        "replay_monitor"
+      ],
+      "authenticated_relative_path": "final_review/scripts/monitor_audit.py",
+      "sha256": "5b4b7332814b8b6698c4e8f491236ab0751b5fdb2b8dbe8ed1f9a0b211a06e80"
+    },
+    {
+      "adapted_functions": [
+        "magnitude",
+        "holm",
+        "associations"
+      ],
+      "authenticated_relative_path": "final_review/scripts/proxy_gate.py",
+      "sha256": "84b7f2b6d8f0b90f8c48cb2dcbb0f65fff569dd1c932a9c9bad7a71d5566deb0"
+    },
+    {
+      "adapted_functions": [
+        "schema_summary"
+      ],
+      "authenticated_relative_path": "final_review/final_round_v2/scripts/history_schema_audit_v2.py",
+      "sha256": "360f55a6f03be2c80e4e1bb5390b1c3bd5b2fbe3d2a2917146f3c4ee58a2ad15"
+    }
+  ],
+  "excluded_integration_behavior": [
+    "private path discovery",
+    "clinical database reads",
+    "checkpoint or cache loading",
+    "private artifact hash binding",
+    "historical report emission"
+  ]
+}
