@@ -1,0 +1,349 @@
+{
+  "episode_database_sha256": "9fb9ac85b654386fdfab3da2a972eabede139787940918a7cec3ab220231b22a",
+  "original_export_sha256": "2a369f5a8899fd05fc2a488a00c41bcec69a629082afa89f81d69c4bb609f8ff",
+  "runs": [
+    {
+      "corrected_split_fingerprint": "2c3f3ca4fa5018c2c78ea1f2e8e7c7abad73ee5cd408e3776a6fc54f0a46aaf9",
+      "effective_transform_sha256": "0518fcf63eff3889b4e8223cfcf5ba102541f297c9fdd148ce3e063cc8256d0f",
+      "fold": 2,
+      "fold_tensor_database_sha256": "a450cec60a1cb35de7200f451f4eebf60d566407fba6922dc710d5438bf78fac",
+      "ordered_role_identity_sha256": "31fa963a93843639a5e854f7872fc131d3f90b46735b2a0eaa4c399a81e3ad91",
+      "original_role_manifest_sha256": "5cd3b47b4f201f176643cd1d86e3eb6b95f9c8af5a35828c8417c5d13e51f058",
+      "original_split_fingerprint": "81ff325e4d3d728422c0f7c00351a583bd72fcc3618ea3322e6d58ca3090ba52",
+      "preprocessing_hash": "d446a12aa1c2b422eae67d6285ee7f2ef3937805f34baca6252ae431a5b8cb25",
+      "preprocessor_file_sha256": "9fed81d3958fba93bda639572d739c4757b0282c92d1121311921f3d246086ae",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 10,
+          "stays": 785,
+          "subjects": 704
+        },
+        "fit": {
+          "deaths": 353,
+          "invalid_anchors": 33,
+          "stays": 2356,
+          "subjects": 2112
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 11,
+          "stays": 785,
+          "subjects": 707
+        },
+        "outer_evaluation": {
+          "deaths": 148,
+          "invalid_anchors": 17,
+          "stays": 982,
+          "subjects": 883
+        }
+      },
+      "seed": 42
+    },
+    {
+      "corrected_split_fingerprint": "fcc99929be9bc728a20e6182ad02eb3c0df8c8742380711dce536cbf14d5f9cf",
+      "effective_transform_sha256": "0518fcf63eff3889b4e8223cfcf5ba102541f297c9fdd148ce3e063cc8256d0f",
+      "fold": 2,
+      "fold_tensor_database_sha256": "a450cec60a1cb35de7200f451f4eebf60d566407fba6922dc710d5438bf78fac",
+      "ordered_role_identity_sha256": "31fa963a93843639a5e854f7872fc131d3f90b46735b2a0eaa4c399a81e3ad91",
+      "original_role_manifest_sha256": "5cd3b47b4f201f176643cd1d86e3eb6b95f9c8af5a35828c8417c5d13e51f058",
+      "original_split_fingerprint": "81ff325e4d3d728422c0f7c00351a583bd72fcc3618ea3322e6d58ca3090ba52",
+      "preprocessing_hash": "599557369b04c91274c81a851a124f8350392a17933c8ecc976f21cbdc0fccdd",
+      "preprocessor_file_sha256": "0fc0d60523f9ef3be4ca222978bc9980b11788935a02fbf747f9bd8f42820bb8",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 10,
+          "stays": 785,
+          "subjects": 704
+        },
+        "fit": {
+          "deaths": 353,
+          "invalid_anchors": 33,
+          "stays": 2356,
+          "subjects": 2112
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 11,
+          "stays": 785,
+          "subjects": 707
+        },
+        "outer_evaluation": {
+          "deaths": 148,
+          "invalid_anchors": 17,
+          "stays": 982,
+          "subjects": 883
+        }
+      },
+      "seed": 43
+    },
+    {
+      "corrected_split_fingerprint": "e293a5120c937adea8a0566eece038aa003c0f14cd77c4db0ab838dc4b4837eb",
+      "effective_transform_sha256": "0518fcf63eff3889b4e8223cfcf5ba102541f297c9fdd148ce3e063cc8256d0f",
+      "fold": 2,
+      "fold_tensor_database_sha256": "a450cec60a1cb35de7200f451f4eebf60d566407fba6922dc710d5438bf78fac",
+      "ordered_role_identity_sha256": "31fa963a93843639a5e854f7872fc131d3f90b46735b2a0eaa4c399a81e3ad91",
+      "original_role_manifest_sha256": "5cd3b47b4f201f176643cd1d86e3eb6b95f9c8af5a35828c8417c5d13e51f058",
+      "original_split_fingerprint": "81ff325e4d3d728422c0f7c00351a583bd72fcc3618ea3322e6d58ca3090ba52",
+      "preprocessing_hash": "5494c9723112a5de8b5cb0da4d482b3b27d7f351ef30b84f682aaa06caaaf967",
+      "preprocessor_file_sha256": "01c34c788dc4d394f5cf9c65e66e4b57b4ec3e18ad45a288e4b1ccd05b8e0400",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 10,
+          "stays": 785,
+          "subjects": 704
+        },
+        "fit": {
+          "deaths": 353,
+          "invalid_anchors": 33,
+          "stays": 2356,
+          "subjects": 2112
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 11,
+          "stays": 785,
+          "subjects": 707
+        },
+        "outer_evaluation": {
+          "deaths": 148,
+          "invalid_anchors": 17,
+          "stays": 982,
+          "subjects": 883
+        }
+      },
+      "seed": 44
+    },
+    {
+      "corrected_split_fingerprint": "c1942e06b816af7dc954ae30510bab6df8594b24ee85bae59d9ddb7488ffe475",
+      "effective_transform_sha256": "69137b24d6e2a3e03a811cda2fb64c13ae029094701801360804d15472f64b0d",
+      "fold": 3,
+      "fold_tensor_database_sha256": "607eb9c8895b3f2abab006672407c2aea9793a23fa07621adb9c960ecc56c2aa",
+      "ordered_role_identity_sha256": "3fbfe06497bd52f1c71f4fa2e3b7df6af268b2286162f87c7323d4190fcb427e",
+      "original_role_manifest_sha256": "4a98158db25c1bcb1a449fdab9962a3538e773331c12ce2d9b8f3a3cf598bd52",
+      "original_split_fingerprint": "20fc6210830da5c24d21c43bb79029f560f3768efb1390f4627d52e8f9d3efa3",
+      "preprocessing_hash": "96cd12508d83bea0cfff8f361976f4de48677ad4f314c8d894ce71c421067e83",
+      "preprocessor_file_sha256": "37c4d179cdc2ce0accf6675754b4c8e1ed1afe13f034e53aa8a8e2219c1ff09a",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 30,
+          "stays": 2358,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 12,
+          "stays": 785,
+          "subjects": 704
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 16,
+          "stays": 980,
+          "subjects": 883
+        }
+      },
+      "seed": 42
+    },
+    {
+      "corrected_split_fingerprint": "df079c48bb36982cbf60b2194688864800853e6c4563efed8cc09dfff3c1b6d9",
+      "effective_transform_sha256": "69137b24d6e2a3e03a811cda2fb64c13ae029094701801360804d15472f64b0d",
+      "fold": 3,
+      "fold_tensor_database_sha256": "607eb9c8895b3f2abab006672407c2aea9793a23fa07621adb9c960ecc56c2aa",
+      "ordered_role_identity_sha256": "3fbfe06497bd52f1c71f4fa2e3b7df6af268b2286162f87c7323d4190fcb427e",
+      "original_role_manifest_sha256": "4a98158db25c1bcb1a449fdab9962a3538e773331c12ce2d9b8f3a3cf598bd52",
+      "original_split_fingerprint": "20fc6210830da5c24d21c43bb79029f560f3768efb1390f4627d52e8f9d3efa3",
+      "preprocessing_hash": "f8fe2d89c4a1208ed7d89848f9ba64433d791346394cd543b8c722bf1cccbade",
+      "preprocessor_file_sha256": "84c3aacd32f1ac436916217be08d8ab6cf4187ddaf9c77962c5e37c5e1222537",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 30,
+          "stays": 2358,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 12,
+          "stays": 785,
+          "subjects": 704
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 16,
+          "stays": 980,
+          "subjects": 883
+        }
+      },
+      "seed": 43
+    },
+    {
+      "corrected_split_fingerprint": "d43c293ae3cfc83833a90199ecb5e3806b147ab038564be56bc16f17f16f6458",
+      "effective_transform_sha256": "69137b24d6e2a3e03a811cda2fb64c13ae029094701801360804d15472f64b0d",
+      "fold": 3,
+      "fold_tensor_database_sha256": "607eb9c8895b3f2abab006672407c2aea9793a23fa07621adb9c960ecc56c2aa",
+      "ordered_role_identity_sha256": "3fbfe06497bd52f1c71f4fa2e3b7df6af268b2286162f87c7323d4190fcb427e",
+      "original_role_manifest_sha256": "4a98158db25c1bcb1a449fdab9962a3538e773331c12ce2d9b8f3a3cf598bd52",
+      "original_split_fingerprint": "20fc6210830da5c24d21c43bb79029f560f3768efb1390f4627d52e8f9d3efa3",
+      "preprocessing_hash": "77f86a3cef9f4012e93201abedaef111542aac27bffab06b770969aa9180c537",
+      "preprocessor_file_sha256": "6ad5f6b51a8376791cfbe81a4dc6bcd63895ce62e3ae42dff0db70c268288c4d",
+      "roles": {
+        "calibration": {
+          "deaths": 117,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 30,
+          "stays": 2358,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 118,
+          "invalid_anchors": 12,
+          "stays": 785,
+          "subjects": 704
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 16,
+          "stays": 980,
+          "subjects": 883
+        }
+      },
+      "seed": 44
+    },
+    {
+      "corrected_split_fingerprint": "7c9253b2ddf30833bf4768524d9d0e6ff4bee79a91ca72a2093afc14be020cde",
+      "effective_transform_sha256": "ecf39078d8acc57a49f4d998b3a8ad41f29bb2f92608283e8f2912ca3bb3a9bb",
+      "fold": 4,
+      "fold_tensor_database_sha256": "b6073d0e23fe9aa07217bc658cbfcaa70ce4833ce4b7c9affb7747a79f62ee17",
+      "ordered_role_identity_sha256": "f210941e6d859e6f573c205b275bf5df3a1c7db194fc82d0c93fa771699566be",
+      "original_role_manifest_sha256": "898e0b57af940cf217218ce6493c158dfc02ec4cd8790464c858e488487b5307",
+      "original_split_fingerprint": "8a7293b0508183b31b10ed927a3d509a0a0c116ae1123da0b7346eb1aaa71b00",
+      "preprocessing_hash": "5f38165bc773283ef48a34df138cd4f79d7242e677dccc8d88992dd57ca916c4",
+      "preprocessor_file_sha256": "349f3c20b0b04eb54e20dfdb617408d91886b66418d2f632fd64e42ab5150c12",
+      "roles": {
+        "calibration": {
+          "deaths": 118,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 43,
+          "stays": 2356,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 117,
+          "invalid_anchors": 8,
+          "stays": 785,
+          "subjects": 705
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 7,
+          "stays": 982,
+          "subjects": 882
+        }
+      },
+      "seed": 42
+    },
+    {
+      "corrected_split_fingerprint": "38ae929bcd18cb3403c083fb66f4b329b7a9c6fcdcc4218fee41b4153fff84db",
+      "effective_transform_sha256": "ecf39078d8acc57a49f4d998b3a8ad41f29bb2f92608283e8f2912ca3bb3a9bb",
+      "fold": 4,
+      "fold_tensor_database_sha256": "b6073d0e23fe9aa07217bc658cbfcaa70ce4833ce4b7c9affb7747a79f62ee17",
+      "ordered_role_identity_sha256": "f210941e6d859e6f573c205b275bf5df3a1c7db194fc82d0c93fa771699566be",
+      "original_role_manifest_sha256": "898e0b57af940cf217218ce6493c158dfc02ec4cd8790464c858e488487b5307",
+      "original_split_fingerprint": "8a7293b0508183b31b10ed927a3d509a0a0c116ae1123da0b7346eb1aaa71b00",
+      "preprocessing_hash": "dd23c6b7c012b35419aea683e431fbb3da3bd8b67f9b984321332a46624ce665",
+      "preprocessor_file_sha256": "644795b7ba1f88ffa591efce60dbf32d22ccc5aec5a35a344845d56a218546dd",
+      "roles": {
+        "calibration": {
+          "deaths": 118,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 43,
+          "stays": 2356,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 117,
+          "invalid_anchors": 8,
+          "stays": 785,
+          "subjects": 705
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 7,
+          "stays": 982,
+          "subjects": 882
+        }
+      },
+      "seed": 43
+    },
+    {
+      "corrected_split_fingerprint": "cc66af14b81decae6416388375fa48c821be389f5596559be9b80056b3043a07",
+      "effective_transform_sha256": "ecf39078d8acc57a49f4d998b3a8ad41f29bb2f92608283e8f2912ca3bb3a9bb",
+      "fold": 4,
+      "fold_tensor_database_sha256": "b6073d0e23fe9aa07217bc658cbfcaa70ce4833ce4b7c9affb7747a79f62ee17",
+      "ordered_role_identity_sha256": "f210941e6d859e6f573c205b275bf5df3a1c7db194fc82d0c93fa771699566be",
+      "original_role_manifest_sha256": "898e0b57af940cf217218ce6493c158dfc02ec4cd8790464c858e488487b5307",
+      "original_split_fingerprint": "8a7293b0508183b31b10ed927a3d509a0a0c116ae1123da0b7346eb1aaa71b00",
+      "preprocessing_hash": "f090baa126c91b90b05d74bbd820d7e8c26fdb589ebfa346b840ac6f464d4c0a",
+      "preprocessor_file_sha256": "a1fc205221bca5f2091dfa24795766b38f9f5aee9f8f1e5959875d500fb656d6",
+      "roles": {
+        "calibration": {
+          "deaths": 118,
+          "invalid_anchors": 13,
+          "stays": 785,
+          "subjects": 705
+        },
+        "fit": {
+          "deaths": 354,
+          "invalid_anchors": 43,
+          "stays": 2356,
+          "subjects": 2114
+        },
+        "monitor": {
+          "deaths": 117,
+          "invalid_anchors": 8,
+          "stays": 785,
+          "subjects": 705
+        },
+        "outer_evaluation": {
+          "deaths": 147,
+          "invalid_anchors": 7,
+          "stays": 982,
+          "subjects": 882
+        }
+      },
+      "seed": 44
+    }
+  ],
+  "source_audit_pins_sha256": "c4ce5bf0e9d979e64da0a63a10d1f57a2dcd0217031e9f10206ded718efd7d5d"
+}
