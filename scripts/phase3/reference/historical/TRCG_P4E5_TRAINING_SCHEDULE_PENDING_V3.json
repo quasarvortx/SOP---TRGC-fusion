@@ -1,0 +1,450 @@
+{
+  "authorization": {
+    "calibration": false,
+    "cxr_reuse": false,
+    "evaluation": false,
+    "historical_holdout_access": false,
+    "inference": false,
+    "training": false
+  },
+  "blocking_gates": [
+    "Stage 1 fit/monitor dependency binding and synthetic resume test on Windows",
+    "Connect checkpoint journal to actual EHR and alignment loops; synthetic interruption integration tests, output confinement, completion gates",
+    "Scientific approval of frozen CXR reuse and proposed 81 training/81 calibration schedule; separate technical authorization",
+    "Attention and MedFuse corrected adapter integration before fusion training; separate calibration/evaluation and historical holdout gates"
+  ],
+  "counts": {
+    "calibration_fits_proposed": 81,
+    "cxr_training": 0,
+    "fixed_late_fusion": 9,
+    "training": 81
+  },
+  "decisions": {
+    "age": "compute 48h minus exact rational acquisition elapsed seconds divided by 3600; cast to float32 once at model boundary",
+    "calibration": "propose refit all nine model calibrators per context including frozen CXR using original subject-equal positive-slope Platt on calibration role only; late mean of separate calibrated probabilities, no extra calibrator",
+    "cxr": "proposed reuse only CXR embedding, entropy and authenticated CXR head; 27 role caches explicitly checkpoint-bound plus sampled controls, 9 outer roles full exact replay; reauthenticate every dependency before use",
+    "empty_anchor": "zero embedding and anchor_valid=0, omit from alignment fit/monitor, retain in mortality fit/evaluation; original reliability and SafeTRCG multiply residual by anchor flag, unrestricted and other baselines do not acquire a new anchor gate.",
+    "historical_holdout": "separate lock and authorization, not included in counts",
+    "outer": "no model selection, no metrics until all training/calibration completion; retrospective previously examined",
+    "preprocessing": "use verified per-fold effective transform with seed-specific binding; no refit on monitor/calibration/outer",
+    "recipes": "Recovered scalar recipe subset locked as evidence; original epoch objectives and selection verified from source. Full runtime settings and provenance still to be bound before execution."
+  },
+  "evidence_sha256": {
+    "TRCG_P4E4B4_CXR_PROVENANCE_REPLAY_V1.py": "5f721b906404e19e51924b78c6bc122ca8774a6b2e9a7178c1856c0e0f924375",
+    "TRCG_P4E4_CORRECTED_AVAILABILITY_POLICY_R2_PENDING.json": "d509c1e4068c246520fd173f925b135afa70717ed93f0625c50f70a68e38a604",
+    "TRCG_P4E5B_TRAINING_CORE_DRAFT_V1.py": "307df0ae3d0c006f0310fe9eed6c3d909d8bec7c2691deaaf207e33458f8bcd0",
+    "TRCG_P4E5C_STAGE1_INTEGRATION_DRAFT_V1.py": "6ef40507ed0e295231abe5c96fa065922e8f4e13f253e75841f83435abdd1622",
+    "TRCG_P4E5_TRAINING_SOURCE_REVIEW.zip": "3919cf4ee66485967a411e69c2ef5363ea358c505ca5e38fcc1ddf57d1682b85",
+    "task1_p4e4b1_episodes_v1.json": "925df8280b45b395a18bda8b13a831e0570872f15d0d5022fd51eb0807f122a2",
+    "task1_p4e4b2_context_preflight_v1.json": "c25a6a3513a82527826fcb46356ecff24653626dbe50ba09abeb0bcde981c276",
+    "task1_p4e4b2b_ehr_tensors_v1.json": "2a369f5a8899fd05fc2a488a00c41bcec69a629082afa89f81d69c4bb609f8ff",
+    "task1_p4e4b3_model_context_preflight_v1.json": "b7c2c9e437079b64e82cc9b7b54c72c619e0470a517603ff88e94ec8cbc5dc2f",
+    "task1_p4e4b4_cxr_provenance_replay_v1.json": "92bd325e19218fb394099ba240bcaf7cf1e7d3d17252b8f72bdd2ae68c3f3c1a"
+  },
+  "exact_age_audit": {
+    "2": {
+      "age_sha256": "1a762524198166fad6d24c15e22b758967c806cb821c53627d9a8f8cccf7711c",
+      "float32_age_changed_vs_manifest": 4833,
+      "max_exact_age_difference_seconds": 0.9840000000160387,
+      "role_counts": {
+        "calibration": 785,
+        "fit": 2356,
+        "monitor": 785,
+        "outer_evaluation": 982
+      },
+      "stays": 4908
+    },
+    "3": {
+      "age_sha256": "1a762524198166fad6d24c15e22b758967c806cb821c53627d9a8f8cccf7711c",
+      "float32_age_changed_vs_manifest": 4833,
+      "max_exact_age_difference_seconds": 0.9840000000160387,
+      "role_counts": {
+        "calibration": 785,
+        "fit": 2358,
+        "monitor": 785,
+        "outer_evaluation": 980
+      },
+      "stays": 4908
+    },
+    "4": {
+      "age_sha256": "1a762524198166fad6d24c15e22b758967c806cb821c53627d9a8f8cccf7711c",
+      "float32_age_changed_vs_manifest": 4833,
+      "max_exact_age_difference_seconds": 0.9840000000160387,
+      "role_counts": {
+        "calibration": 785,
+        "fit": 2356,
+        "monitor": 785,
+        "outer_evaluation": 982
+      },
+      "stays": 4908
+    }
+  },
+  "executable": false,
+  "namespace": "p4e1/generated/corrected-availability-v1",
+  "original_recipes_scalar_subset": {
+    "attention": {
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 0.0003,
+      "loss": "fit_weighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "ehr_encoder": {
+      "accumulation_steps": 8,
+      "amp_on_cuda": true,
+      "batch_size": 16,
+      "epoch_limit": 50,
+      "learning_rate": 0.0003,
+      "optimizer": "adamw",
+      "patience": 8,
+      "weight_decay": 0.0001
+    },
+    "frozen_mlp": {
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 0.0003,
+      "loss": "fit_weighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "medfuse_style": {
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 0.0003,
+      "loss": "fit_weighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "p4_a_w": {
+      "accumulation_steps": 1,
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 3e-05,
+      "loss": "fit_weighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "p4_null_w": {
+      "accumulation_steps": 1,
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 3e-05,
+      "loss": "fit_weighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "p5_null_u": {
+      "accumulation_steps": 1,
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 3e-05,
+      "loss": "unweighted_bce",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "safe_trcg": {
+      "batch_size": 128,
+      "epoch_limit": 30,
+      "learning_rate": 3e-05,
+      "loss": "fit_weighted_bce_plus_predeclared_safe_age_penalty",
+      "patience": 6,
+      "weight_decay": 0.0001
+    },
+    "temporal_alignment": {
+      "epoch_limit": 50,
+      "learning_rate": 0.001,
+      "optimizer": "adamw",
+      "patience": 8,
+      "requested_batch_size": 128,
+      "weight_decay": 0.0001
+    }
+  },
+  "parent_approved_file_sha256": "ed93c7ae86208f8781da3019e44037b2c5a751f30dafba6dfd17b2eb489d90cc",
+  "parent_pending_sha256": "9cbaf1e0deae41c12fbc0558ddcf2706d4527e6aa866b036a8c06ba741b2ded3",
+  "population": {
+    "deaths": 736,
+    "historical_training_stays": 4908,
+    "invalid_anchors": 71,
+    "outer_deaths": 442,
+    "outer_stays": 2944,
+    "outer_subjects": 2648,
+    "subjects": 4406
+  },
+  "protocol_id": "corrected-availability-v1-training-draft-v3",
+  "readiness_aggregate_sha256": "2240113d78f521c699613320322c0e88608ac5cc1dad428c5253864f7d953451",
+  "reviewed_source_hashes": {
+    "p3/checkpointing.py": "600a80964f903a9fdc23c982c20fce56fa15b8e459ae006aac9b9e97bff264e4",
+    "p3/models.py": "0deda727bb8d791417c0fcba5a4614d7d1bcf8c76436e29fa5ee6a1822393463",
+    "p4/context_pipeline.py": "de2d78876571e38f1a60f02783c48349751310c4e82ad49ff62c50980b071a05",
+    "p4/factorial_pipeline.py": "80159f1bba16d911c3ff944885c981ce4778c3ca8ca228108cb23d8215c9817a",
+    "p4/reliability_models.py": "d63d6bc02335e3c806147ddcf447eb416c5ec54fab86a1f4e495aaa69caaa7d7",
+    "p4/v2_pipeline.py": "eb7038e7a15fd307936f5c364504df9a5aaee5eb10b0bb495b7188f3d9d3b86b",
+    "p5/hashing.py": "080ec14407ac83770dcee640b7954e06399b0cc41dfefbb7e22d6aa1ffa6f9c9",
+    "p5/ledger.py": "3dc291c5f664fd596c615017fa38b483de03ff7f3318b885465bff7922c5b144",
+    "p5/production_runtime.py": "7f5a7e1e438851908bb09ef7e9877711a321d646da47dc648d77e78e9174e880",
+    "p5/splitting.py": "6b75452ac9001aafb9765b16b0f8c7950532562bd16abe8b87f7b0023b01a308",
+    "p5/training.py": "8ee08909fa36eca00695b390f78732955bf11614975e33b6fa09a4cbbd97e7d1",
+    "src/models/trcg_encoders.py": "b76d7182c3a383a1751b4c7a94cb914b6afc8f6a3c28fd021fc5068c660045e2",
+    "src/models/trcg_fusion.py": "9cfa039bb49049a93f30fee13a5fee51ed6b1c710198222379e28723c0345d8e"
+  },
+  "runs": [
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 2,
+      "seed": 42,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 2,
+      "seed": 43,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 2,
+      "seed": 44,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 3,
+      "seed": 42,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 3,
+      "seed": 43,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 3,
+      "seed": 44,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 4,
+      "seed": 42,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 4,
+      "seed": 43,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    },
+    {
+      "calibrate": [
+        "ehr",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style",
+        "cxr"
+      ],
+      "fixed_probability_mean": "late_fusion",
+      "fold": 4,
+      "seed": 44,
+      "train": [
+        "ehr",
+        "alignment",
+        "frozen_mlp",
+        "safe_trcg",
+        "p4_null_w",
+        "p4_a_w",
+        "p5_null_u",
+        "attention",
+        "medfuse_style"
+      ]
+    }
+  ],
+  "stage1_integration_draft": {
+    "bound_schedule_v2_sha256": "9cbaf1e0deae41c12fbc0558ddcf2706d4527e6aa866b036a8c06ba741b2ded3",
+    "clinical_training_entrypoint_present": false,
+    "local_synthetic_resume_and_cxr_binding_test": "PASS",
+    "source_sha256": "6ef40507ed0e295231abe5c96fa065922e8f4e13f253e75841f83435abdd1622"
+  },
+  "status": "PENDING",
+  "windows_synthetic_report": {
+    "base_safe_source_sha256": "9cfa039bb49049a93f30fee13a5fee51ed6b1c710198222379e28723c0345d8e",
+    "basis": "user supplied console output; not independently replayed on Windows",
+    "ehr_alignment": "PASS",
+    "no_clinical_execution": true,
+    "primary_fusion_including_safe": "PASS"
+  }
+}
