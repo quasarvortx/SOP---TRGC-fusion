@@ -67,6 +67,7 @@ mimic*/
 *.dcm
 *.dicom
 *.sqlite
+*.sqlite3
 *.db
 *.zip
 *.gz
@@ -92,6 +93,8 @@ venv/
 env/
 .review-tools/
 .pytest_cache/
+.coverage
+htmlcov/
 .mypy_cache/
 .ruff_cache/
 .vscode/
@@ -103,6 +106,8 @@ Thumbs.db
 *.pem
 *.key
 *.p12
+*.safetensors
+*.onnx
 credentials*
 secrets*
 .aws/
@@ -131,3 +136,6 @@ secrets*
 !/results/phase2/*.csv
 !/results/phase2/*.json
 !/results/phase2/README.md
+
+# Phase 3 results stay ignored until individual projections are reviewed.
+/results/phase3/
