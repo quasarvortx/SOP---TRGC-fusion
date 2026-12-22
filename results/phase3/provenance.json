@@ -1,0 +1,48 @@
+{
+  "aggregate_only": true,
+  "arm_c_performance_output": false,
+  "artifact_type": "SAFETRCG_PHASE3_PUBLIC_PROJECTION_PROVENANCE_V1",
+  "inputs": [
+    {
+      "evidence_key": "arm_a",
+      "source_filename": "p11e_arm_a_paired_statistics_aggregate_v1.json",
+      "source_sha256": "85a47c659ede1b3f78f134d132b72e008e3c2969ed17617270e8f366031f9d4a"
+    },
+    {
+      "evidence_key": "arm_b",
+      "source_filename": "p11e_arm_b_paired_statistics_aggregate_v1.json",
+      "source_sha256": "0bad2fd885381071714a38d6bbe34f1bd0c63cf952702404a05c92ba894d6c36"
+    },
+    {
+      "evidence_key": "gate_age",
+      "source_filename": "F3_GATE_AGE_V1.json",
+      "source_sha256": "802d91361fc8c8f43c12fab4fd07255435fc668a6249a0276784a3fe475eeafe"
+    },
+    {
+      "evidence_key": "gate_proxy",
+      "source_filename": "F3B_STRICT_PROXY_GATE_V1.json",
+      "source_sha256": "6e47def2136da6f2e30cc262da8155eef6c4d49a7f599207ee26b1c5c54ad271"
+    },
+    {
+      "evidence_key": "p12",
+      "source_filename": "p12.json",
+      "source_sha256": "5a928b37d9052c2e2d22ec53d7651a632d5ad8ccf5eb83996a986808cac812a2"
+    },
+    {
+      "evidence_key": "p13",
+      "source_filename": "p13.json",
+      "source_sha256": "522ad5acf6883393c5ced6a5963e0a80e1261037f6ee2852e3d07008b3fc324e"
+    },
+    {
+      "evidence_key": "p15",
+      "source_filename": "p15.json",
+      "source_sha256": "a12b43360d3281935b397c3ad779856989c22d6731e35d2ccbff655642638cbc"
+    },
+    {
+      "evidence_key": "preprocessing",
+      "source_filename": "F2A_FIO2_DUPLICATE_RECONCILIATION.json",
+      "source_sha256": "1dfee99ba145031952e3ac575c56c90052d233d9fc9d324db2a6638d0d7a9b98"
+    }
+  ],
+  "numeric_rounding": false
+}
