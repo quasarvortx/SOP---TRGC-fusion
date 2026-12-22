@@ -1,4 +1,4 @@
-# TRCG-Fusion
+# SafeTRCG / TRCG-Fusion
 
 TRCG-Fusion studies multimodal 48-hour in-hospital mortality prediction from longitudinal EHR measurements and a temporally eligible chest X-ray. The project asks when image information adds value beyond a strong EHR model, and how reliability, temporal alignment, missing images, calibration, and retrospective evaluation affect that conclusion.
 
@@ -40,7 +40,7 @@ The missing-CXR study includes subject-consistent simulated unavailability at 0%
 
 The synthetic complexity benchmark uses random weights, fixed input lengths, batch size one, and FP32. Its CPU/GPU latency and memory measurements are not clinical deployment latency.
 
-Full-precision aggregate tables and their provenance are in [`results/phase2/`](results/phase2/). Historical Stage 12 results remain separately available under `results/trcg_stage12_*`.
+Full-precision aggregate tables and their provenance are in [`results/phase2/`](results/phase2/) and [`results/phase3/`](results/phase3/). Phase 3 adds reviewed substitution, reliability, subgroup, preprocessing, and independent Arm A/B sensitivity projections. It contains no Arm C effect estimate. Historical Stage 12 results remain separately available under `results/trcg_stage12_*`.
 
 ## Repository layout
 
@@ -55,14 +55,17 @@ p4/                          Corrected reliability and fusion implementation
 p5/                          Corrected training, calibration, splitting, and gates
 results/                     Historical reviewed aggregates
 results/phase2/              Corrected aggregate-only projections
+results/phase3/              Reviewed robustness and sensitivity projections
+scripts/phase3/              Versioned reference, sensitivity, and audit source
+configs/phase3/              Source hashes and experimental-version registries
 docs/                        Methods, experiment map, access, results, and limits
-tools/release/               Fail-closed public-result projection utility
-tests/release/               Synthetic projection privacy/precision tests
+tools/release/               Fail-closed Phase 2/3 projection utilities
+tests/phase3/, tests/release/ Synthetic scientific, privacy, and precision tests
 ```
 
 ## Setup and safe inspection
 
-The recorded completed environment used Python 3.14.2 and the direct versions in `requirements.txt`. Those files are not a complete transitive lock.
+The inspected audit environment used Python 3.14.2 and the direct versions listed in [`docs/environment.md`](docs/environment.md). This is an observation, not a tested clean-install lock.
 
 ```powershell
 git clone https://github.com/quasarvortx/SOP---TRGC-fusion.git
@@ -79,6 +82,7 @@ Start with:
 
 - [`docs/experiments.md`](docs/experiments.md) for the original/corrected experiment map;
 - [`docs/reproducibility.md`](docs/reproducibility.md) for safe commands and private prerequisites;
+- [`docs/experimental_versions.md`](docs/experimental_versions.md) for reference versus Arm A/B/C/policy V2 separation;
 - [`docs/results_description.md`](docs/results_description.md) for full-precision interpretations;
 - [`docs/data_access.md`](docs/data_access.md) for the public-release boundary;
 - [`docs/limitations.md`](docs/limitations.md) for claims the evidence does not support.

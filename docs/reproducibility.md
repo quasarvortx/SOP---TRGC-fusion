@@ -2,7 +2,7 @@
 
 ## Recorded environment
 
-The completed research environment recorded Python 3.14.2, PyTorch 2.11.0 with CUDA 12.8, torchvision 0.26.0, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, scikit-learn 1.9.0, Pillow 12.3.0, and tqdm 4.70.0. `requirements.txt` records direct versions; it is not a full transitive lockfile.
+The current audit environment was inspected directly; its versions are in [`environment.md`](environment.md). `requirements.txt` records direct versions, not a full transitive lockfile. No clean installation was tested during this consolidation.
 
 Create a separate environment if needed. Do not point setup commands at an existing research environment unless you intend to change it.
 
@@ -16,6 +16,7 @@ python -m pytest -q
 ## Operations that require no MIMIC data
 
 - parse and inspect every file in `results/phase2/`;
+- parse and inspect every reviewed projection in `results/phase3/`;
 - run the unit and synthetic tests;
 - inspect model definitions and experiment runners;
 - open `notebooks/architecture_and_evaluation.ipynb` for its data-free code and aggregate-result walkthrough;
@@ -25,17 +26,32 @@ python -m pytest -q
 ```powershell
 python tools/release/build_phase2_results.py <P10_EVIDENCE_ZIP> <EMPTY_OUTPUT_DIRECTORY>
 python scripts/phase2/statistics/TRCG_PHASE2_TASK4_SYNTHETIC_TESTS_V1.py
+python -m pytest -q tests/phase3 tests/release
 ```
 
 Notebook dependencies are listed separately in `requirements-notebook.txt`. Its optional local-inference section requires private checkpoints and cached features and should remain disabled during public-repository inspection.
 
 The projection tool verifies the expected P10 SHA-256, requires exact reviewed schemas, removes internal source/pointer columns, rejects unreviewed columns and unsafe paths, and refuses to overwrite outputs.
 
+The Phase 3 projector accepts explicit `--evidence KEY=PATH` and
+`--sha256 KEY=DIGEST` pairs. It authenticates all inputs before writing,
+preserves numeric lexemes, enforces evidence-specific schemas and subgroup
+suppression, and refuses unsupported evidence or an existing output. The
+private evidence files are required to rebuild the public tables but are not
+distributed.
+
 ## Operations requiring authorized private inputs
 
 Clinical cohort construction, tensor generation, training, calibration fitting, CXR representation extraction, and historical inference require authorized MIMIC access and earlier private artifacts. These include private manifests, fitted preprocessing state, checkpoints, feature caches, authorization bindings, and sealed validation outputs. They are intentionally absent.
 
 Configure paths explicitly through each runner's command-line interface or environment variables. Do not place MIMIC data inside this repository and do not add automatic download logic.
+
+An authorized clinical rerun must proceed in dependency order: cohort and
+availability verification; corrected episode construction; fitted
+preprocessing and tensors; frozen representations; reference training;
+validation-only calibration; sealed outer inference; then substitution,
+reliability, subgroup, and separate Arm A/B analyses. A successful synthetic
+test run does not authorize or perform any of these clinical operations.
 
 ## Reproduction limits
 

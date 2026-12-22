@@ -1,0 +1,27 @@
+{
+  "artifact_type": "SAFETRCG_P12_P15_PUBLIC_SOURCE_REGISTRY_V1",
+  "package_manifest_sha256": "5aeefc14861d791f99e62755154cf0073280c8d591afb918ba46e4fefefbc9da",
+  "scope": "retrospective_development_outer",
+  "folds": [2, 3, 4],
+  "seeds": [42, 43, 44],
+  "files": {
+    "scripts/phase3/p12_p15/analysis.py": "c1e039bcd0d4d2923e280959827c965cd72aab76b82a3c09f6877cb2cd975b67",
+    "scripts/phase3/p12_p15/factorial_detail.py": "ced4d2bc350c03d2cfbaefaef42766e7f7687880f475b84113f61d2b9b69867c",
+    "scripts/phase3/p12_p15/reference_runs.json": "4160ee6745909dc951a2a8d8fc223067f4614835262cd0c3d41a738d19cbbb31",
+    "scripts/phase3/p12_p15/replay.py": "71f6c0413d249aa7a51cb91b895e340ead47bafa9a899b09c7cbb12c4ca8386f",
+    "scripts/phase3/p12_p15/stages.py": "be882943c6ad5fa9f6d8db5038ac1dce653bed7eebef586aa675eb2405621b9f"
+  },
+  "portable_adapter": {
+    "path": "scripts/phase3/p12_p15/portable_entry.py",
+    "sha256": "d000f033a2e87242ae9a0b8863f5c1c1d198d49da61364469045a2d9cc3e8af7",
+    "historical_producer": false
+  },
+  "historical_dependencies": "configs/phase3/reference_versions.json",
+  "public_reference_registry_contains_no_paths_or_row_identifiers": true,
+  "restricted_outputs": [
+    "donor assignments and map archives",
+    "score shards and individual predictions",
+    "subject/stay identities and private caches",
+    "p14_internal.json and detailed clinical-change exports"
+  ]
+}

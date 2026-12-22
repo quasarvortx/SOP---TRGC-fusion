@@ -1,0 +1,115 @@
+{
+  "artifact_type": "SAFETRCG_REFERENCE_VERSION_REGISTRY_V1",
+  "base_public_commit": "d9a2d1c3fb3b393b395c88d8548ad6e673e5b9c9",
+  "entries": [
+    {
+      "name": "TRCG_P4E4B2B_EHR_TENSOR_GENERATOR_V1.py",
+      "role": "recording-time-corrected EHR tensor generation",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E4B2B_EHR_TENSOR_GENERATOR_V1.py",
+      "source_sha256": "b3de1d9a847b7120834bbef03b127710c2fd7df86f032651f625c472a1ff62bb",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E4B2B_EHR_TENSOR_GENERATOR_V1.py",
+      "existing_public_path": "scripts/phase2/availability/TRCG_P4E4B2B_EHR_TENSOR_GENERATOR_V1.py",
+      "existing_public_sha256": "b29389117d07040faaa892b318103255b590e3b99dc4ac81fab92716f3325631",
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E5B_TRAINING_CORE_DRAFT_V1.py",
+      "role": "shared Stage 1 training core",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E5B_TRAINING_CORE_DRAFT_V1.py",
+      "source_sha256": "307df0ae3d0c006f0310fe9eed6c3d909d8bec7c2691deaaf207e33458f8bcd0",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E5B_TRAINING_CORE_DRAFT_V1.py",
+      "existing_public_path": null,
+      "existing_public_sha256": null,
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E5C_STAGE1_INTEGRATION_DRAFT_V1.py",
+      "role": "Stage 1 integration layer",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E5C_STAGE1_INTEGRATION_DRAFT_V1.py",
+      "source_sha256": "6ef40507ed0e295231abe5c96fa065922e8f4e13f253e75841f83435abdd1622",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E5C_STAGE1_INTEGRATION_DRAFT_V1.py",
+      "existing_public_path": null,
+      "existing_public_sha256": null,
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E5D_STAGE1_RUNNER_V1.py",
+      "role": "Stage 1 training runner",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E5D_STAGE1_RUNNER_V1.py",
+      "source_sha256": "6729e00e8c2d287fdb6c461fb8aa7c3c3c9b435cae3234c436569ec1e81606ca",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E5D_STAGE1_RUNNER_V1.py",
+      "existing_public_path": "scripts/phase2/training/TRCG_P4E5D_STAGE1_RUNNER_V1.py",
+      "existing_public_sha256": "91b0f275677add530727334dbfdd0e8a2d077e6541fde373f391527ee74d39de",
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E6_FUSION_RUNNER_V1.py",
+      "role": "fusion training runner",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E6_FUSION_RUNNER_V1.py",
+      "source_sha256": "82b499525db97ae3bfc7cfdc4b30ee5ebe230e8a312b5abf2d9923429322d8b3",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E6_FUSION_RUNNER_V1.py",
+      "existing_public_path": "scripts/phase2/training/TRCG_P4E6_FUSION_RUNNER_V1.py",
+      "existing_public_sha256": "745b5073919e68addd4cbf3976e7c0d424856d018383ed8ccbf53fc8f1ba5eb3",
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E7A_CALIBRATION_RUNNER_V1.py",
+      "role": "calibration runner",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E7A_CALIBRATION_RUNNER_V1.py",
+      "source_sha256": "9c34f80020a99363eeab85db0d487ae7a6c1edbacb8f0fc226bcf3d6eb5a38ef",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E7A_CALIBRATION_RUNNER_V1.py",
+      "existing_public_path": "scripts/phase2/training/TRCG_P4E7A_CALIBRATION_RUNNER_V1.py",
+      "existing_public_sha256": "c165af91ce70275e49c00f326fe2f7846d72170cea46499d2604c42b8584a5e7",
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E7B_OUTER_EVALUATION_V1.py",
+      "role": "outer-evaluation runner",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E7B_OUTER_EVALUATION_V1.py",
+      "source_sha256": "91ba9f21ae6ce042647119d870008b695f8028784fc9549cc37009233a94ca0b",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E7B_OUTER_EVALUATION_V1.py",
+      "existing_public_path": "scripts/phase2/training/TRCG_P4E7B_OUTER_EVALUATION_V1.py",
+      "existing_public_sha256": "75efe6aa679cdc5fde2563e1fed335044936c8c7e216a5c7a16bb8b18b546119",
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    },
+    {
+      "name": "TRCG_P4E5_TRAINING_SCHEDULE_PENDING_V3.json",
+      "role": "historical training schedule and configuration",
+      "variant": "p12_p15_historical_dependency",
+      "public_path": "scripts/phase3/reference/historical/TRCG_P4E5_TRAINING_SCHEDULE_PENDING_V3.json",
+      "source_sha256": "95be5423dc63e2472ae3fe36c3c2795574688844dad230a4628428ecda70f9be",
+      "provenance": "final_review/archive_source/TRCG_P12_P15_DRAFT_V1/source/TRCG_P4E5_TRAINING_SCHEDULE_PENDING_V3.json",
+      "existing_public_path": null,
+      "existing_public_sha256": null,
+      "byte_identical_to_public": false,
+      "producing_commit": null,
+      "review_status": "authenticated_historical_dependency"
+    }
+  ],
+  "notes": [
+    "These files are authenticated dependencies of the P12-P15 investigation package.",
+    "Five basenames also exist in Phase 2 with different bytes; neither version overwrites the other.",
+    "No exact historical producing Git commit is claimed."
+  ]
+}

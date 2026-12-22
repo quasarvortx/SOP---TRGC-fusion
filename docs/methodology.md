@@ -34,3 +34,19 @@ Patient-grouped folds 2-4 and seeds 42-44 form nine fold-seed contexts. Class we
 ## Statistical analysis
 
 Reported predictive metrics are AUROC, AUPRC, Brier score, and log loss. Paired comparisons use patient-clustered bootstrap resampling, with all stays for a patient sampled together. The tables retain the original named primary and secondary comparison families, Holm-Bonferroni adjustments, and the joint-family sensitivity where applicable. A nonsignificant comparison does not demonstrate equivalence.
+
+## Robustness and sensitivity versions
+
+The corrected reference is the source for the substitution, reliability, and
+subgroup investigations. Random and acquisition-age-matched substitution test
+whether the observed image assignment contributes beyond a shuffled image;
+they do not simulate every operational distribution shift. Reliability
+associations are mechanism diagnostics, not causal effects.
+
+Arm A changes selected measurement handling and Arm B changes alignment
+negative masking; each is evaluated separately against the same reference.
+Arm C is unresolved provenance work, not an evaluated sensitivity. Candidate
+policy V2 masks unresolved duplicate/method conflicts and uses conservative
+FiO2 unit evidence, but it remains synthetic and unevaluated. Residual
+attenuation must not be interpreted as proof that the model selectively detects
+and suppresses every misleading image.
