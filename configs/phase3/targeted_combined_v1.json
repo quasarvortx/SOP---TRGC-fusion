@@ -1,0 +1,55 @@
+{
+  "aggregate_only_publication_candidate": true,
+  "arm_b_exact_fusion_source": "unrecovered",
+  "arm_c": {
+    "effect_estimate": null,
+    "status": "unexecuted"
+  },
+  "architecture_source_pins": {
+    "p3/clean_pipeline.py": "55c753e230ffd24a52832ffda3f8339432280ba5c3e68cf6a904f914f9cee4c7",
+    "p3/models.py": "0deda727bb8d791417c0fcba5a4614d7d1bcf8c76436e29fa5ee6a1822393463",
+    "p4/reliability_models.py": "d63d6bc02335e3c806147ddcf447eb416c5ec54fab86a1f4e495aaa69caaa7d7",
+    "p5/modeling.py": "e5111ebc80b952ae440a1df64edcfc72ecdf5915d5acb64690f4695388323705",
+    "src/models/trcg_fusion.py": "9cfa039bb49049a93f30fee13a5fee51ed6b1c710198222379e28723c0345d8e"
+  },
+  "artifact_type": "SAFETRCG_TARGETED_COMBINED_VERSION_REGISTRY_V1",
+  "combined_policy_used_by_original_reference": false,
+  "folds": [2, 3, 4],
+  "models": ["ehr", "safe_trcg", "frozen_mlp", "p4_null_w", "p4_a_w"],
+  "policy": {
+    "duplicate": "exact canonical agreement collapsed; unresolved conflicts masked",
+    "strict_explicit_units": ["Fraction inspired oxygen", "Oxygen saturation", "Temperature"],
+    "status": "evaluated_targeted_sensitivity_only"
+  },
+  "private_report_sha256": {
+    "T0B_TRAINING_SOURCE_INVENTORY": "ebfca445026639fd3d823f6e057b55eec4116ced5e8a1a7a8ce7710e51f745a9",
+    "T0_PREFLIGHT": "b77e61511ecda2c6cd6c14ef0329b442cc18ceeed45cffcbbfbe661f52d6fe58",
+    "T1_MATERIALITY": "0b63741857d2715a4f28e46d94fbc7b9b6eba16517a799580ff84ad3313b58ca",
+    "T2_TENSORS": "07d902ca5ab7d5c49931835902ab2319e88e3641aeffc9b2677eb139e95dd853",
+    "T3A_REFIT_PREFLIGHT": "d481778e328b6d12767e19610e27637f021493e6e70138b734ef71efab323789",
+    "T3B_PILOT": "d79da5b6238425a89decf5028df4c893f03ab18442c5bafe0f5e831ff678b0e0",
+    "T4_REFITS": "b1310ecb6d2a0175e76fd9a7f4fd7cfea451c140e6a1f35957fcea194a0ab6b7",
+    "T5_CALIBRATION": "ada8a1c892b5918b5853084f9b310a0a9e023bf744d6d31d88881af20e7dfb59",
+    "T6_OUTER_EVALUATION": "c76b91b4f8ce31387fe5b92b88255380f16735ec04fbe2813f1622d0dfe42c7d",
+    "T7_PAIRED_STATISTICS": "fab52951727391e3dfbfbd4b3def871875597cfbfd5e02b42fe015ffd37c03a0",
+    "T8_SUBSTITUTION": "5e5791381f3431724944b0c6f6cad94ef736153304c912c0f18917aeed58d8bd",
+    "T9_PARAMETER_AUDIT": "e24addebddc577ec17863b10fa1a00816e322fa68d4471fa14180414445aeb73"
+  },
+  "protocol": "targeted-combined-v1",
+  "public_source_candidates": [
+    {"public_path": "scripts/phase3/targeted_combined/targeted_statistics.py", "stage": "T7/T8", "executed_sha256": "ee2191639cf9a86a44f48f7c82e958c5055afa4e41f03026e52de7e38c651c76", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/refit/REFIT.py", "stage": "T3A/T3B/T4", "executed_sha256": "060a7cf57fd9ab6ee61c0064532eda7ac67b4338f297cce4d7cdc6403208c926", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/calibration/CALIBRATE.py", "stage": "T5", "executed_sha256": "8803c5c5538595849a9409de345b57729f484ca124fc238009f38c9fe7bd879a", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/outer/EVALUATE.py", "stage": "T6", "executed_sha256": "81e03113593ce518eecb70f1af80b05d973f1c9475d245fe53619a532f12d522", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/paired/PAIRED.py", "stage": "T7", "executed_sha256": "8b13f5365cb35a038a7ce90228c3514f69e6e6106693bbd9a1b58ef4cb351292", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/substitution/SUBSTITUTE.py", "stage": "T8", "executed_sha256": "6a37f348f3de7e12f91bb12c9b676d4e1473c55d336f2485e253169b377cb866", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/complexity/AUDIT.py", "stage": "T9", "executed_sha256": "3e28979aa65251cedfd0407468a4da8511e210e1b0eb122fe575398afb10d7c0", "status": "byte_identical_executed_source"}
+  ],
+  "relationship_to_reference": "separate_sensitivity_not_reference_replacement",
+  "seeds": [42, 43, 44],
+  "withheld": [
+    {"item": "T0-T2 vendor-dependent executed runners", "reason": "requires_private_vendor_bundle"},
+    {"item": "raw stage reports, arrays, checkpoints, and reference outer binding", "reason": "private_authorization_or_patient_level_dependency"},
+    {"item": "25 authenticated historical and preprocessing dependencies", "reason": "duplicate_of_tracked_authenticated_source"}
+  ]
+}
