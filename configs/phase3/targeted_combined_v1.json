@@ -41,7 +41,7 @@
     {"public_path": "scripts/phase3/targeted_combined/refit/REFIT.py", "stage": "T3A/T3B/T4", "executed_sha256": "060a7cf57fd9ab6ee61c0064532eda7ac67b4338f297cce4d7cdc6403208c926", "status": "byte_identical_executed_source"},
     {"public_path": "scripts/phase3/targeted_combined/calibration/CALIBRATE.py", "stage": "T5", "executed_sha256": "8803c5c5538595849a9409de345b57729f484ca124fc238009f38c9fe7bd879a", "status": "byte_identical_executed_source"},
     {"public_path": "scripts/phase3/targeted_combined/outer/EVALUATE.py", "stage": "T6", "executed_sha256": "81e03113593ce518eecb70f1af80b05d973f1c9475d245fe53619a532f12d522", "status": "byte_identical_executed_source"},
-    {"public_path": "scripts/phase3/targeted_combined/paired/PAIRED.py", "stage": "T7", "executed_sha256": "8b13f5365cb35a038a7ce90228c3514f69e6e6106693bbd9a1b58ef4cb351292", "status": "byte_identical_executed_source"},
+    {"public_path": "scripts/phase3/targeted_combined/statistics/PAIRED.py", "stage": "T7", "executed_sha256": "8b13f5365cb35a038a7ce90228c3514f69e6e6106693bbd9a1b58ef4cb351292", "status": "byte_identical_executed_source"},
     {"public_path": "scripts/phase3/targeted_combined/substitution/SUBSTITUTE.py", "stage": "T8", "executed_sha256": "6a37f348f3de7e12f91bb12c9b676d4e1473c55d336f2485e253169b377cb866", "status": "byte_identical_executed_source"},
     {"public_path": "scripts/phase3/targeted_combined/complexity/AUDIT.py", "stage": "T9", "executed_sha256": "3e28979aa65251cedfd0407468a4da8511e210e1b0eb122fe575398afb10d7c0", "status": "byte_identical_executed_source"}
   ],
