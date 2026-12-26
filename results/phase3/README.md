@@ -39,3 +39,5 @@ The utility intentionally refuses to overwrite an existing projection.
 
 These tables support result auditing; they are not evidence of an independent
 clinical reproduction or external validation.
+
+The `targeted_combined_v1/` subdirectory is a distinct, authenticated aggregate-only projection from the later T0–T9 sensitivity investigation. It must not be pooled with the corrected reference or Arm A/B tables. See `docs/targeted_combined_sensitivity.md` for its execution and interpretation boundary.

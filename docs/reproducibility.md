@@ -25,6 +25,7 @@ python -m pytest -q
 
 ```powershell
 python tools/release/build_phase2_results.py <P10_EVIDENCE_ZIP> <EMPTY_OUTPUT_DIRECTORY>
+python tools/release/build_targeted_results.py <REVIEWED_TARGETED_TABLE_DIRECTORY> <EMPTY_OUTPUT_DIRECTORY>
 python scripts/phase2/statistics/TRCG_PHASE2_TASK4_SYNTHETIC_TESTS_V1.py
 python -m pytest -q tests/phase3 tests/release
 ```
@@ -39,6 +40,8 @@ preserves numeric lexemes, enforces evidence-specific schemas and subgroup
 suppression, and refuses unsupported evidence or an existing output. The
 private evidence files are required to rebuild the public tables but are not
 distributed.
+
+The targeted-combined projector authenticates six exact aggregate CSVs, checks their complete schema and row counts, rejects identifier columns and private paths, preserves numeric text byte-for-byte, and refuses an existing destination. The clinical T0–T9 pipeline still requires excluded credentialed inputs and private authenticated artifacts; projection of its aggregate tables is not a clinical rerun.
 
 ## Operations requiring authorized private inputs
 

@@ -4,5 +4,6 @@
   "arm_c": "blocked_not_executed; no effect estimate",
   "artifact_type": "SAFETRCG_PUBLIC_EXPERIMENT_VERSION_REGISTRY_V1",
   "policy_v2": "synthetic candidate only; not evaluated reference",
-  "reference": "recording-time-corrected; folds 2/3/4; seeds 42/43/44; clinical-change conditioning disabled"
+  "reference": "recording-time-corrected; folds 2/3/4; seeds 42/43/44; clinical-change conditioning disabled",
+  "targeted_combined_v1": "separate duplicate-V2 plus conservative explicit-unit sensitivity; folds 2/3/4; seeds 42/43/44; not the reference or Arm C"
 }
