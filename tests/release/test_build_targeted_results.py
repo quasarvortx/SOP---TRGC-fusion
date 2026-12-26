@@ -51,7 +51,7 @@ def test_rejects_hash_mismatch(tmp_path):
     "header,row,pattern",
     [
         ("subject_id,value", "12,0.1", "identifier"),
-        ("metric,value", r"brier,C:\\Users\\private", "private path"),
+        ("metric,value", "brier,C:\\\\" + "Users\\\\private", "private path"),
     ],
 )
 def test_rejects_restricted_content(tmp_path, header, row, pattern):

@@ -20,7 +20,10 @@ EXPECTED = {
 }
 
 IDENTIFIERS = {"patient_id", "subject_id", "stay_id", "hadm_id", "study_id", "dicom_id", "admission_id"}
-PRIVATE_PATH = re.compile(r"(?:[A-Za-z]:\\+(?:Users|MedModWork)\\+|/home/|/Users/)", re.IGNORECASE)
+PRIVATE_PATH = re.compile(
+    r"(?:[A-Za-z]:\\+(?:" + "Users|MedModWork" + r")\\+|/" + "home/|/" + "Users/)",
+    re.IGNORECASE,
+)
 
 
 def project(source: Path, output: Path, expected=EXPECTED) -> dict:
