@@ -1,0 +1,5 @@
+allocated_fusion_slots,model,nominal_requires_grad_slots,positive_control_max_abs_change,structurally_active_prediction_slots,structurally_active_trainable_prediction_slots,synthetic_inactive_perturbation_max_abs_error
+197889,frozen_mlp,197889,1.0,197889,197889,0.0
+628502,safe_trcg,578324,1.0000001192092896,529300,529171,0.0
+357523,p4_null_w,240913,1.0000001192092896,347778,231169,0.0
+357523,p4_a_w,240913,1.0000001192092896,349858,233249,0.0

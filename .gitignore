@@ -152,3 +152,10 @@ secrets*
 !/results/phase3/subgroup_aggregate_results.csv
 !/results/phase3/substitution_statistical_contrasts.csv
 !/results/phase3/version_registry.json
+!/results/phase3/targeted_combined_v1/
+!/results/phase3/targeted_combined_v1/fusion_parameter_counts.csv
+!/results/phase3/targeted_combined_v1/materiality_long.csv
+!/results/phase3/targeted_combined_v1/outer_metrics.csv
+!/results/phase3/targeted_combined_v1/paired_statistics.csv
+!/results/phase3/targeted_combined_v1/substitution_brier.csv
+!/results/phase3/targeted_combined_v1/substitution_contrasts.csv

@@ -1,0 +1,84 @@
+{
+  "aggregate_only": true,
+  "clinical_inputs_included": false,
+  "numeric_rounding": false,
+  "projection": "byte-preserving authenticated allowlist",
+  "files": {
+    "fusion_parameter_counts.csv": {
+      "sha256": "080eaaed2acaaaca249e7f61c4047850080577f8ca53826d243a15204111f721",
+      "rows": 4,
+      "header": [
+        "allocated_fusion_slots",
+        "model",
+        "nominal_requires_grad_slots",
+        "positive_control_max_abs_change",
+        "structurally_active_prediction_slots",
+        "structurally_active_trainable_prediction_slots",
+        "synthetic_inactive_perturbation_max_abs_error"
+      ]
+    },
+    "materiality_long.csv": {
+      "sha256": "9e60858d805d4a0b0a12c9e4fe83ee9b6ce41d991aaa1f7760a7fc0b676ba696",
+      "rows": 19271,
+      "header": [
+        "scope",
+        "audit_key",
+        "counter",
+        "value"
+      ]
+    },
+    "outer_metrics.csv": {
+      "sha256": "b7b1e39fc2442b9ddb975f6d76f4c66961ad0aa0a1811c34134ed9a967c021bc",
+      "rows": 20,
+      "header": [
+        "version",
+        "model",
+        "score_type",
+        "auprc",
+        "auroc",
+        "brier",
+        "log_loss"
+      ]
+    },
+    "paired_statistics.csv": {
+      "sha256": "e8f1a730d69e010950a81e9e64d784a5a9fefbc59b1b2761e9af2af8de3f6cf3",
+      "rows": 20,
+      "header": [
+        "after",
+        "before",
+        "difference",
+        "metric",
+        "model",
+        "p",
+        "p_holm",
+        "point_estimate_review_flag",
+        "practical_review_threshold",
+        "ci95_low",
+        "ci95_high"
+      ]
+    },
+    "substitution_brier.csv": {
+      "sha256": "8d00cf4d2867d7a6711ea9e36e418d30fbfc07bc0543259d9d45bf33a5bd0ec2",
+      "rows": 10,
+      "header": [
+        "condition",
+        "model",
+        "matched_brier",
+        "mean_substituted_brier",
+        "brier_deterioration"
+      ]
+    },
+    "substitution_contrasts.csv": {
+      "sha256": "91a77b11c0e3de4a233c1b77bcb0403341f7b76ca0af741a5b0d0b0d8a602bfd",
+      "rows": 9,
+      "header": [
+        "contrast",
+        "difference",
+        "p",
+        "p_holm",
+        "ci95_low",
+        "ci95_high"
+      ]
+    }
+  }
+}
